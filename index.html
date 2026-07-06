@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>Shiori Business — ビジネス英語リーダー</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2F6B63">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shiori Biz">
+<style>
+  :root {
+    --paper: #F5F4EF;
+    --surface: #FFFFFF;
+    --ink: #242832;
+    --muted: #6C7280;
+    --line: #E3E1D8;
+    --accent: #2F6B63;
+    --accent-soft: #E4F0ED;
+    --sheet-shadow: 0 -8px 40px rgba(30, 35, 50, 0.18);
+    --card-shadow: 0 1px 3px rgba(30, 35, 50, 0.06);
+    --a2: #3E7B4F; --a2-bg: #E7F1EA;
+    --b1: #35639C; --b1-bg: #E7EEF7;
+    --b2: #A2701F; --b2-bg: #F6EEDD;
+    --c1: #6F4C8C; --c1-bg: #F0E9F5;
+    --serif: "Iowan Old Style", "Palatino Nova", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Meiryo, sans-serif;
+  }
+  [data-theme="dark"] {
+    --paper: #16181E;
+    --surface: #1F222B;
+    --ink: #E6E4DD;
+    --muted: #99A0AE;
+    --line: #32363F;
+    --accent: #8AC6BA;
+    --accent-soft: #243935;
+    --sheet-shadow: 0 -8px 40px rgba(0, 0, 0, 0.5);
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --a2: #7FBF8F; --a2-bg: #24352A;
+    --b1: #85AADB; --b1-bg: #253143;
+    --b2: #D3A555; --b2-bg: #3A3220;
+    --c1: #B48CD1; --c1-bg: #342A3E;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hidden { display: none !important; }
+
+  /* ---------- App frame ---------- */
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px calc(84px + env(safe-area-inset-bottom));
+  }
+  header.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 0 14px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand .mark {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .brand .sub { font-size: 11.5px; color: var(--muted); letter-spacing: 0.08em; }
+  .icon-btn {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-btn:hover { background: var(--accent-soft); }
+
+  /* ---------- Tab bar ---------- */
+  nav.tabbar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+  .tab-btn {
+    flex: 0 1 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 8px 5px;
+    border: none;
+    background: none;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .tab-btn .glyph { font-size: 18px; line-height: 1.1; }
+  .tab-btn.active { color: var(--accent); background: var(--accent-soft); }
+
+  /* ---------- Level chips ---------- */
+  .level-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 18px;
+    scrollbar-width: none;
+  }
+  .level-chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 15px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [data-theme="dark"] .chip.active { color: #16181E; }
+
+  /* ---------- Bookshelf ---------- */
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 26px 16px;
+  }
+  @media (min-width: 520px) { .shelf { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); } }
+  .book-slot { border: none; background: none; text-align: left; display: block; }
+  .cover {
+    aspect-ratio: 2 / 3;
+    border-radius: 3px 9px 9px 3px;
+    position: relative;
+    display: flex;
+    box-shadow: 0 8px 20px rgba(22, 27, 42, 0.28), 0 2px 4px rgba(22, 27, 42, 0.2);
+    color: #F7F2E7;
+    overflow: hidden;
+    transition: transform 0.18s;
+  }
+  .book-slot:hover .cover { transform: translateY(-3px); }
+  .cover::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 11px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.38), rgba(255,255,255,0.14) 55%, rgba(0,0,0,0.08));
+  }
+  .cover-inner {
+    flex: 1;
+    margin: 9px 10px 10px 17px;
+    border: 1px solid rgba(247, 242, 231, 0.45);
+    border-radius: 2px 6px 6px 2px;
+    padding: 11px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .cover-kicker {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    opacity: 0.85;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .cover-title {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.32;
+    margin-top: auto;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .cover-rule { width: 26px; border-top: 1.5px solid rgba(247, 242, 231, 0.75); margin: 8px 0 7px; }
+  .cover-ja { font-size: 9.5px; opacity: 0.9; margin-bottom: auto; }
+  .cover-foot { font-size: 8px; letter-spacing: 0.14em; opacity: 0.7; margin-top: 8px; }
+  .slot-caption { margin-top: 9px; display: flex; flex-direction: column; gap: 5px; }
+  .slot-status { font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .slot-status .lvl { font-weight: 700; letter-spacing: 0.04em; }
+  .slot-status .lvl.A2 { color: var(--a2); } .slot-status .lvl.B1 { color: var(--b1); }
+  .slot-status .lvl.B2 { color: var(--b2); } .slot-status .lvl.C1 { color: var(--c1); }
+  .slot-bar { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .slot-bar > div { height: 100%; background: var(--accent); }
+  .level-note {
+    margin: 30px 0 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  /* ---------- Detail ---------- */
+  .back-btn {
+    border: none;
+    background: none;
+    color: var(--accent);
+    font-size: 14px;
+    padding: 14px 8px 10px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .detail-hero { display: flex; gap: 22px; align-items: flex-start; }
+  .detail-hero .cover { width: 128px; flex: none; }
+  .detail-hero .cover-title { font-size: 13.5px; }
+  .detail-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-radius: 6px;
+    padding: 2px 8px;
+    align-self: flex-start;
+  }
+  .badge.A2 { color: var(--a2); background: var(--a2-bg); }
+  .badge.B1 { color: var(--b1); background: var(--b1-bg); }
+  .badge.B2 { color: var(--b2); background: var(--b2-bg); }
+  .badge.C1 { color: var(--c1); background: var(--c1-bg); }
+  .detail-info h2 {
+    font-family: var(--serif);
+    font-size: clamp(22px, 5vw, 30px);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .detail-info .ja-title { color: var(--muted); font-size: 13.5px; }
+  .detail-info .dims { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.9; }
+  .detail-blurb { font-size: 13.5px; line-height: 1.9; margin: 18px 0 4px; }
+  .detail-actions { display: flex; gap: 10px; margin: 16px 0 6px; flex-wrap: wrap; align-items: center; }
+  .primary-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 26px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  [data-theme="dark"] .primary-btn { color: #16181E; }
+  .ghost-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 13.5px;
+  }
+  .toc {
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .toc h3 { font-size: 12px; letter-spacing: 0.14em; color: var(--muted); padding: 16px 0 6px; }
+  .toc-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    border: none;
+    background: none;
+    text-align: left;
+    padding: 11px 2px;
+    border-bottom: 1px dotted var(--line);
+    font-size: 14px;
+  }
+  .toc-row .n { font-family: var(--serif); color: var(--muted); font-size: 12px; min-width: 18px; }
+  .toc-row .t { font-family: var(--serif); flex: 1; }
+  .toc-row .w { font-size: 11px; color: var(--muted); }
+  .toc-row:hover .t { color: var(--accent); }
+  .done-link {
+    border: none; background: none;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 4px;
+  }
+
+  /* ---------- Reader (fixed, book mode) ---------- */
+  #view-reader {
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+  }
+  .r-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: calc(10px + env(safe-area-inset-top)) 12px 6px;
+  }
+  .r-back { border: none; background: none; color: var(--accent); font-size: 14px; padding: 6px 10px 6px 4px; flex: none; }
+  .r-title {
+    flex: 1;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.03em;
+  }
+  .r-menu-btn { border: none; background: none; color: var(--muted); font-size: 17px; padding: 6px 10px; flex: none; }
+  .r-stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .r-scroller { position: absolute; inset: 0 24px; max-width: 620px; margin: 0 auto; overflow: hidden; }
+  .r-pages {
+    height: 100%;
+    column-fill: auto;
+    -webkit-column-fill: auto;
+  }
+  .r-pages.animate { transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  @media (prefers-reduced-motion: reduce) { .r-pages.animate { transition: none; } }
+  /* scroll mode */
+  #view-reader.scrollmode .r-scroller { overflow-y: auto; }
+  #view-reader.scrollmode .r-pages {
+    columns: auto !important;
+    -webkit-columns: auto !important;
+    height: auto !important;
+    transform: none !important;
+    padding: 6px 0 80px;
+  }
+  .r-bottom {
+    padding: 8px 24px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .r-progress { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .r-progress > div { height: 100%; background: var(--accent); width: 0%; }
+  .r-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* chapter typography */
+  .r-pages { font-family: var(--serif); font-size: var(--reader-size, 18px); line-height: 1.86; }
+  .ch-head { margin: 6vh 0 30px; break-inside: avoid; }
+  #view-reader.scrollmode .ch-head { margin-top: 20px; }
+  .ch-num {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .ch-title {
+    font-family: var(--serif);
+    font-size: 1.5em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .ch-ja { font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .ch-rule { width: 34px; border: none; border-top: 2px solid var(--accent); margin: 16px 0 0; }
+  .r-pages p {
+    margin: 0 0 1.3em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .r-pages .dropcap::first-letter {
+    font-size: 2.55em;
+    float: left;
+    line-height: 0.88;
+    padding: 5px 8px 0 0;
+    color: var(--accent);
+  }
+  .fin {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.1em;
+    margin: 40px 0;
+    letter-spacing: 0.3em;
+  }
+  .gloss {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    border-bottom: 1.5px dashed var(--accent);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .gloss.saved { border-bottom-style: solid; border-bottom-color: var(--b2); }
+
+  /* ---------- Sheets (shared backdrop) ---------- */
+  .backdrop {
+    position: fixed; inset: 0;
+    background: rgba(20, 24, 34, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 50;
+  }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    margin: 0 auto;
+    max-width: 680px;
+    background: var(--surface);
+    border-radius: 18px 18px 0 0;
+    box-shadow: var(--sheet-shadow);
+    transform: translateY(105%);
+    transition: transform 0.25s cubic-bezier(0.3, 0.9, 0.4, 1);
+    z-index: 60;
+    padding: 16px 22px calc(24px + env(safe-area-inset-bottom));
+    max-height: 74vh;
+    overflow-y: auto;
+  }
+  .sheet.open { transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .sheet, .backdrop { transition: none; } }
+  .grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto 14px; }
+  .sheet-word-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .sheet-word { font-family: var(--serif); font-size: 24px; font-weight: 700; }
+  .pos-chip { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; }
+  .sheet-ja { font-size: 16px; font-weight: 600; margin: 10px 0 2px; }
+  .sheet-section { margin-top: 14px; }
+  .sheet-label { font-size: 10.5px; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+  .sheet-nuance { font-size: 14px; line-height: 1.85; }
+  .sheet-ex {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.75;
+    border-left: 3px solid var(--accent-soft);
+    padding-left: 12px;
+  }
+  .sheet-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .save-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    border-radius: 10px;
+    padding: 9px 18px;
+    font-size: 13.5px;
+  }
+  [data-theme="dark"] .save-btn { color: #16181E; }
+  .save-btn.saved-state { background: var(--surface); color: var(--accent); }
+  .close-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 9px 18px;
+    font-size: 13.5px;
+  }
+
+  /* menu sheet */
+  .m-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .m-row .m-label { font-size: 13.5px; }
+  .m-controls { display: flex; gap: 8px; }
+  .m-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 9px;
+    padding: 7px 14px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .m-btn.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .m-toc { margin-top: 6px; }
+  .m-toc h4 { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); padding: 14px 0 4px; }
+
+  /* ---------- Wordbook ---------- */
+  .wb-head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 14px; }
+  .wb-head h2 { font-size: 18px; }
+  .wb-toggle {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+  }
+  .wb-toggle.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .wb-list { display: flex; flex-direction: column; gap: 10px; }
+  .wb-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .wb-item-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .wb-word { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+  .wb-src { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .wb-meaning { font-size: 13.5px; margin-top: 6px; line-height: 1.75; }
+  .wb-meaning .ja { font-weight: 600; }
+  .wb-meaning .nu { color: var(--muted); display: block; margin-top: 2px; }
+  .wb-hidden-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: inline-block;
+    background: none;
+  }
+  .wb-actions { margin-top: 8px; display: flex; gap: 8px; }
+  .wb-mini {
+    border: none; background: none;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 2px 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .empty { text-align: center; color: var(--muted); font-size: 13.5px; padding: 60px 20px; line-height: 2; }
+</style>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">Shiori Business</span>
+      <span class="sub">シナリオで学ぶビジネス英語</span>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="テーマ切り替え" title="テーマ切り替え">◐</button>
+  </header>
+
+  <!-- Bookshelf -->
+  <section id="view-shelf">
+    <div class="level-chips" id="levelChips" role="tablist" aria-label="レベルで絞り込み"></div>
+    <div class="shelf" id="shelfGrid"></div>
+    <p class="level-note">
+      <strong>レベルの目安</strong> — A2: あいさつ・電話応対・日常業務 ／ B1: 会議・出張・メール調整 ／
+      B2: クレーム対応・面接・条件交渉 ／ C1: 大型商談・役員会・高度な説得。
+      本文の点線の語句をタップすると、丁寧度や使いどころまで分かるビジネス表現の解説が開きます。
+    </p>
+  </section>
+
+  <!-- Book detail -->
+  <section id="view-detail" class="hidden">
+    <button class="back-btn" id="detailBack">‹ 本棚へ</button>
+    <div class="detail-hero">
+      <div id="detailCover"></div>
+      <div class="detail-info" id="detailInfo"></div>
+    </div>
+    <p class="detail-blurb" id="detailBlurb"></p>
+    <div class="detail-actions">
+      <button class="primary-btn" id="readBtn">読み始める</button>
+      <button class="ghost-btn hidden" id="restartBtn">最初から</button>
+      <button class="done-link" id="doneLink"></button>
+    </div>
+    <div class="toc">
+      <h3>シーン一覧</h3>
+      <div id="tocList"></div>
+    </div>
+  </section>
+
+  <!-- Wordbook -->
+  <section id="view-wordbook" class="hidden">
+    <div class="wb-head">
+      <h2>フレーズ帳</h2>
+      <button class="wb-toggle" id="flashToggle">意味を隠す</button>
+    </div>
+    <div class="wb-list" id="wbList"></div>
+  </section>
+</div>
+
+<nav class="tabbar">
+  <button class="tab-btn active" data-tab="shelf"><span class="glyph">💼</span>本棚</button>
+  <button class="tab-btn" data-tab="wordbook"><span class="glyph">🔖</span>フレーズ帳 <span id="wbCount"></span></button>
+</nav>
+
+<!-- Reader -->
+<section id="view-reader" class="hidden">
+  <div class="r-top">
+    <button class="r-back" id="rBack">‹ 閉じる</button>
+    <div class="r-title" id="rTitle"></div>
+    <button class="r-menu-btn" id="rMenuBtn" aria-label="表示設定">Aa</button>
+  </div>
+  <div class="r-stage" id="rStage">
+    <div class="r-scroller" id="rScroller">
+      <div class="r-pages" id="rPages" lang="en"></div>
+    </div>
+  </div>
+  <div class="r-bottom">
+    <div class="r-progress"><div id="rBar"></div></div>
+    <div class="r-meta">
+      <span id="rChapter"></span>
+      <span id="rPageNum"></span>
+      <span id="rPercent"></span>
+    </div>
+  </div>
+</section>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Gloss sheet -->
+<div class="sheet" id="glossSheet" role="dialog" aria-modal="true" aria-label="表現の解説">
+  <div class="grab"></div>
+  <div class="sheet-word-row">
+    <span class="sheet-word" id="shWord"></span>
+    <span class="pos-chip" id="shPos"></span>
+  </div>
+  <div class="sheet-ja" id="shJa"></div>
+  <div class="sheet-section">
+    <div class="sheet-label">ニュアンス・使いどころ</div>
+    <div class="sheet-nuance" id="shNuance"></div>
+  </div>
+  <div class="sheet-section">
+    <div class="sheet-label">例文</div>
+    <div class="sheet-ex" id="shEx"></div>
+  </div>
+  <div class="sheet-actions">
+    <button class="save-btn" id="shSave">🔖 フレーズ帳に追加</button>
+    <button class="close-btn" id="shClose">閉じる</button>
+  </div>
+</div>
+
+<!-- Reader menu sheet -->
+<div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="表示設定">
+  <div class="grab"></div>
+  <div class="m-row">
+    <span class="m-label">文字サイズ</span>
+    <div class="m-controls">
+      <button class="m-btn" id="mFontMinus">A−</button>
+      <button class="m-btn" id="mFontPlus">A＋</button>
+    </div>
+  </div>
+  <div class="m-row">
+    <span class="m-label">テーマ</span>
+    <div class="m-controls">
+      <button class="m-btn" id="mTheme">◐ 切り替え</button>
+    </div>
+  </div>
+  <div class="m-row">
+    <span class="m-label">読み方</span>
+    <div class="m-controls">
+      <button class="m-btn" id="mModePage">ページ</button>
+      <button class="m-btn" id="mModeScroll">スクロール</button>
+    </div>
+  </div>
+  <div class="m-toc">
+    <h4>シーン一覧</h4>
+    <div id="mTocList"></div>
+  </div>
+  <div class="sheet-actions">
+    <button class="close-btn" id="mClose">閉じる</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Works data — chapters (scenes): [{title, text}], g: glossary
+   ============================================================ */
+const BASE_WORKS = [];
+const EXTRA_WORKS = [{"id":"ba2-onboarding","level":"A2","title":"Welcome Aboard: Yuki's First Day","titleJa":"ようこそブライトラインへ 〜ユキの初出社日〜","blurb":"グローバルIT企業の東京オフィスに入社したユキの初日を、自己紹介からオフィス案内、初仕事まで会話中心で描くシナリオ型エピソード。","chapters":[{"title":"The First Morning","text":"Monday, nine o'clock in the morning. Yuki Sato stood in front of a tall glass building in Shibuya. Today was her first day at Brightline Software, a global IT company.\n\nAt the reception desk, a woman with short hair smiled at her.\n\n“Good morning. Can I help you?”\n\n“Good morning. My name is Yuki Sato. I start work today.”\n\n“Ah, yes, Ms. Sato! [[Welcome aboard]]. I'm Mika from HR. Your manager is coming down now.”\n\nA few minutes later, a tall woman in a blue jacket walked over.\n\n“Hi, Yuki. I'm Emma Clark. [[Nice to meet you]].”\n\n“Nice to meet you too, Ms. Clark.”\n\n“[[Please call me]] Emma. We use first names here. Our [[head office]] is in London, so this office is quite international. I'm [[in charge of]] the marketing team, and you are on my team.”\n\nThey took the elevator to the eighth floor. About ten people looked up from their desks.\n\n“Everyone, good morning,” Emma said. “This is Yuki Sato. She starts today. Yuki, please [[introduce yourself]].”\n\nYuki took a deep breath. “Good morning, everyone. My name is Yuki Sato. Please call me Yuki. This is my first job at a global company, so I am a little nervous. [[I look forward to working with you]].”\n\nEveryone clapped. A young man with glasses waved at her. “I'm Daniel. I sit next to you.”\n\n“Please [[take a seat]],” Emma said. “[[First of all]], we have some paperwork for you.”\n\n“[[Thank you for having me]],” Yuki said.\n\nThen Emma looked at her watch. “Oh, one more thing. At ten o'clock, the CEO wants to meet you.”\n\nThe CEO? On her first day? Yuki's heart jumped."},{"title":"The Office Tour","text":"At ten o'clock, Yuki met the CEO, Mr. Park. He shook her hand and said, “Great to have you here, Yuki. Emma's team is the best team in Tokyo.” It was short, but Yuki felt very happy.\n\nAfter that, Daniel stood up. “OK, Yuki. Let me [[show you around]].”\n\nThey walked through the office. “This is [[meeting room]] A. We use it for big meetings. For online calls, we use the small rooms over there. And this is the [[break room]]. The coffee is free. [[Feel free to]] use anything here.”\n\n“Free coffee? That's nice,” Yuki said.\n\n“This cabinet has [[office supplies]] — pens, notebooks, everything. Just take what you need. [[By the way]], we usually have lunch together at twelve. Do you want to join us today?”\n\n“Yes, please!”\n\nBack at her desk, a new laptop was waiting for her. “First, [[log in]] with this ID and password,” Daniel said. “Then we can [[set up]] your email. It takes about ten minutes.”\n\nYuki followed the steps. Soon her screen said: Welcome, Yuki Sato.\n\n“Perfect,” said Daniel. “If you have any questions, [[don't hesitate to ask]]. Really. Everyone here asks questions all the time.”\n\n“Thank you, Daniel. You are very kind.”\n\nJust then, Emma came over with a serious face. “Yuki, are you free at three o'clock? I want you to [[sit in on]] a client meeting. You don't have to talk. Just listen and learn.”\n\n“Of course,” Yuki said.\n\n“Good.” Emma paused. “The client is Kobe Trading. They are very important... and a little difficult. Three o'clock. Don't be late.”\n\nA difficult client on day one? Yuki looked at Daniel. He only smiled."},{"title":"The First Task","text":"At three o'clock, Yuki followed Emma into meeting room A. Daniel came too. On the big screen, there was an [[agenda]] with three points: new website, budget, and schedule.\n\n“Yuki, can you [[take notes]] today?” Emma asked. “After the meeting, please share them with the team.”\n\n“Sure,” Yuki said, and opened her laptop.\n\nThe meeting was online. A man's face appeared on the screen. It was Mr. Baker, a manager at Kobe Trading. He talked fast, and he did not smile much. He asked many questions about money.\n\n“The [[deadline]] is the end of this month,” Emma said calmly. “Everything is on schedule.”\n\n“I hope so,” Mr. Baker said. “Send me the new plan today, please.”\n\n“Of course. Then let's [[wrap up]] here. Thank you for your time, Mr. Baker.”\n\nAfter the call, Emma turned to Yuki. “OK, your first task. Please email the plan to Mr. Baker. Please [[attach]] this file, and [[cc]] me and Daniel.”\n\nYuki wrote the email slowly. Dear Mr. Baker... She checked the name, the file, and the address. Then she checked them again.\n\n“Always [[double-check]] before you send,” Daniel said. “Mr. Baker finds every small mistake.”\n\nYuki took a breath and clicked Send.\n\nEmma read the email and nodded. “[[Well done]], Yuki. Clear and polite. This was a good first day.”\n\nYuki smiled. But Emma was not finished.\n\n“One more thing. Tomorrow, [[first thing in the morning]], Mr. Baker will call our office. I will be in another meeting. Yuki, can you answer the phone?”\n\nThe difficult [[client]], on the phone, in English. Day two was going to be interesting."}],"g":{"Welcome aboard":["表現","ようこそ、入社おめでとう","新しく会社やチームに加わった人を迎える決まり文句。「船に乗り込む」が語源で、入社初日やプロジェクト参加時に使います。Welcome to our company. より温かく仲間感のある響きです。","Welcome aboard! We're glad to have you on the team."],"Nice to meet you":["表現","はじめまして","初対面の挨拶の基本形で、返事は Nice to meet you too.。2回目以降に会うときは Nice to see you. が正しく、meet を繰り返すと「初対面扱い」になってしまう点に注意。","Nice to meet you. I've heard a lot about you."],"Please call me":["表現","〜と呼んでください","ファーストネームで呼び合う職場文化で、自己紹介の直後に添える定番。相手との距離を縮める合図なので、言われたら遠慮せずその名前で呼ぶのがマナーです。","My name is Robert, but please call me Bob."],"head office":["名詞","本社","headquarters（HQ）とほぼ同義の定番語。「本社」を main company などと直訳せず、head office か headquarters を使います。「本社の指示」は instructions from head office。","Our head office is in Singapore."],"in charge of":["表現","〜の担当・責任者で","担当や責任範囲を示す最重要表現。I'm in charge of sales.（営業担当です）。日本語の「〜の担当です」を charge を使わずに直訳すると通じないので、この形で丸ごと覚えましょう。","She is in charge of the new project."],"introduce yourself":["表現","自己紹介する","会議や初出社日に Please introduce yourself. と促されるのが定番。「自己紹介」を名詞 self-introduction で言うより、動詞で introduce myself / yourself と言う方が自然です。","Let me introduce myself. I'm Ken from the sales team."],"I look forward to working with you":["表現","ご一緒に働けるのを楽しみにしています","自己紹介やメールの締めの定番。to の後ろは動名詞（working）で、to work と原形にするのは日本人に最も多い誤りです。メールでは Looking forward to hearing from you. の形も頻出。","I look forward to working with you on this project."],"take a seat":["表現","おかけください","Sit down, please. より丁寧で柔らかい着席の促し方。会議室や面接で頻出です。さらに丁寧にしたいときは Please have a seat. も使えます。","Please take a seat. The meeting will start soon."],"First of all":["表現","まず初めに","話や会議の最初の項目を切り出す定番のつなぎ言葉。Next（次に）、Finally（最後に）と続けると話が整理されます。At first は「最初のうちは（後で変わった）」の意味なので混同注意。","First of all, thank you all for coming today."],"Thank you for having me":["表現","お迎えいただきありがとうございます","迎え入れてもらった側の感謝の決まり文句。入社初日や会議・イベントに招かれたときに幅広く使えます。この have は「迎える」の意味で、「私を持ってくれて」という直訳で考えないこと。","Thank you for having me today. I'm excited to be here."],"show you around":["表現","（場所を）ご案内する","オフィスや街を「ぐるっと案内する」定番表現。Let me show you around.（ご案内しますね）は来客対応や新人案内の必須フレーズで、guide you より口語的で自然です。","I'll show you around the office after lunch."],"meeting room":["名詞","会議室","会議室の最も一般的な言い方。conference room はより大きくフォーマルな部屋を指すことが多いです。「会議室を予約する」は book a meeting room。","The meeting room on the second floor is free now."],"break room":["名詞","休憩室","社員がコーヒーを飲んだり昼食をとったりする部屋。「リフレッシュルーム」は和製英語で通じないので、break room を使いましょう。take a break（休憩する）とセットで覚えると便利。","There is free coffee in the break room."],"Feel free to":["表現","ご自由に〜してください","相手に「遠慮なくどうぞ」と伝える柔らかい表現。Feel free to ask questions. のように会話でもメールでも頻出。命令形ですが失礼にはならず、むしろ親切な響きになります。","Feel free to contact me anytime."],"office supplies":["名詞","事務用品","ペン・ノート・付箋などの消耗品の総称で、複数形で使います。「文房具」の stationery も通じますが、職場の備品はまとめて office supplies と言うのが定番です。","You can find office supplies in this cabinet."],"By the way":["表現","ところで","話題を軽く変えるときのつなぎ言葉。チャットやメールでは BTW と略されます。重要な本題を By the way で切り出すと「ついでの話」に聞こえるので、軽い話題への転換に使いましょう。","By the way, are you coming to the office party on Friday?"],"log in":["句動詞","ログインする","システムやPCに入る操作。log in to the system のように to を伴います。名詞は一語の login（your login ID）、反対の操作は log out。日本語の「ログイン」と同じ感覚で使えます。","Please log in to the system with your new password."],"set up":["句動詞","設定する・準備する","機器やアカウントの設定から会議の設定まで使える万能句動詞。set up a meeting（会議をセッティングする）はビジネス頻出です。名詞は一語の setup。","Can you help me set up my new computer?"],"don't hesitate to ask":["表現","遠慮なく聞いてください","「困ったらいつでも聞いてね」の定番。hesitate（ためらう）を使うことで丁寧な響きになります。メールの締めの Please don't hesitate to contact us. も頻出の定型文です。","If you need anything, don't hesitate to ask."],"sit in on":["句動詞","（会議に）同席する・陪席する","発言者としてではなく、見学・学習目的で会議に参加すること。新人研修でよく使われます。正式な出席者として参加する attend との違いを押さえましょう。","New staff often sit in on client meetings to learn."],"agenda":["名詞","議題・アジェンダ","会議で話す項目のリスト。日本語の「アジェンダ」と同じ意味ですが、英語圏では会議前に agenda を共有するのが基本マナー。on the agenda（議題に上がっている）も頻出です。","I will send you the agenda before the meeting."],"take notes":["表現","メモを取る","会議中に記録することは take notes。「メモ」のつもりで memo と言うと英語では「社内連絡文書」の意味になるので注意。正式な議事録は minutes と言います。","Could you take notes during the meeting?"],"deadline":["名詞","締め切り","meet the deadline（間に合わせる）、miss the deadline（守れない）とセットで覚えたい必須語。「締め切りを延ばす」は extend the deadline です。","The deadline for this report is Friday."],"wrap up":["句動詞","（会議などを）締めくくる","Let's wrap up.（そろそろ終わりにしましょう）は会議終了の合図の定番。finish より柔らかく、「まとめて終える」というニュアンスがあります。","Let's wrap up the meeting in five minutes."],"attach":["動詞","（ファイルを）添付する","メールの必須動詞。名詞は attachment（添付ファイル）。定型文 Please find attached the report.（レポートを添付いたします）や、添付し忘れの I forgot to attach the file. もよく使います。","I attached the report to this email."],"cc":["動詞","CCに入れる","carbon copy の略ですが、英語では動詞として Please cc me.（私をCCに入れてください）と使えるのがポイント。関係者への情報共有の基本マナーとしてよく指示されます。","Please cc your manager on all client emails."],"double-check":["動詞","再確認する","送信前・提出前に「二重に確認する」こと。check twice と言うより double-check が自然です。Let me double-check.（念のため確認します）は即答を避けたいときにも使える便利な一言。","Please double-check the numbers before you send the file."],"Well done":["表現","よくできました・お見事","上司や先輩が部下の仕事ぶりを褒める定番で、Good job. とほぼ同じ。基本的に目上から目下へ使う言葉なので、上司や顧客への感謝には Thank you for your great work. などが無難です。","Well done, everyone. The event was a big success."],"client":["名詞","顧客・取引先","継続的にサービスを提供する相手は client、店で買い物をする客は customer と使い分けます。「クライアント」というカタカナ語とほぼ同じ感覚で使えます。","We have a meeting with an important client tomorrow."],"first thing in the morning":["表現","朝一番に","「明日の朝イチで対応します」は I'll do it first thing in the morning.。優先して取りかかる姿勢を示せる便利表現で、tomorrow morning early などと直訳するより自然です。","I will send you the file first thing in the morning."]}},{"id":"ba2-telephone","level":"A2","title":"The Phone Rings: Calls and Appointments","titleJa":"電話が鳴ったら 〜電話応対とアポ調整〜","blurb":"入社2日目のユキが、難しいクライアントからの電話応対、伝言、日程変更、そしてオンライン会議に挑む続編エピソード。","chapters":[{"title":"A Call for Emma","text":"Tuesday, nine o'clock in the morning. Yuki sat at her desk with her coffee. Emma was in a meeting on the tenth floor, and Daniel was still on the train.\n\nThe phone rang. Yuki took a deep breath and picked it up.\n\n“Good morning. [[Thank you for calling]] Brightline Software. [[How may I help you]]?”\n\n“Good morning. Emma Clark, please.”\n\n“[[May I ask who's calling]]?”\n\n“Baker. Kobe Trading.”\n\nIt was him — the difficult client. Yuki sat up straight.\n\n“Thank you, Mr. Baker. [[I'm afraid]] Emma is in a meeting right now.”\n\n“In a meeting? Hmm. This is [[urgent]].”\n\n“I see. Could you [[hold the line]] for a moment, please? I will check her schedule.” Yuki opened Emma's calendar on her screen. “Mr. Baker? Emma is free from ten thirty. Shall she [[call back]] then?”\n\n“Yes, ten thirty. And there is more.”\n\n“[[Would you like to leave a message]]?”\n\n“Yes. Tell her this: there is a problem with the contract. Page five. She must read it [[as soon as possible]].”\n\n“Certainly. A problem with the contract, page five. May I have your phone number?”\n\n“078-555-0142. The name is Baker.”\n\n“I'm sorry, [[could you spell that for me]]?”\n\n“B-A-K-E-R. Baker.”\n\n“Thank you very much, Mr. Baker. Emma will phone you at ten thirty.”\n\n“Good. You are new, yes? You sound new.” He hung up.\n\nYuki put the phone down. Her hands were a little cold. A problem with the contract? What was on page five? She looked at the clock and waited for Emma."},{"title":"Changing the Schedule","text":"At ten fifteen, Emma came back, and Yuki gave her the message.\n\n“Page five?” Emma opened the contract and read it. Her face changed. “I see. OK. Good work with the message, Yuki. Now I need one more thing. We want an online meeting with Mr. Baker this week. Can you call him and [[schedule]] it? Try Thursday at two.”\n\n“Me?” Yuki asked.\n\n“You. You did well this morning.”\n\nYuki dialed the number. A voice answered: “Kobe Trading, Baker speaking.”\n\n“Hello, Mr. Baker. This is Yuki Sato from Brightline Software. [[I'm calling about]] the contract. Emma would like an online meeting this week. Are you [[available]] on Thursday at two p.m.?”\n\n“Thursday at two...” She heard papers moving. “[[Let me check]] my schedule... No, I'm sorry. Thursday is difficult. Can we [[push back]] the meeting to Friday?”\n\n“Certainly. So we will [[reschedule]] it for Friday. Does ten a.m. [[work for you]]?”\n\n“Friday at ten is fine.”\n\n“Great. I will send you a calendar [[invite]] with the video link today. Could you [[confirm]] it by email?”\n\n“Fine. And Ms. Sato — one more thing.”\n\n“Yes?”\n\n“The problem on page five. It is the price. The number in the contract is wrong.”\n\nYuki's pen stopped. “The price?”\n\n“Yes. Please tell Emma. I want the correct numbers before Friday.”\n\n“I understand. I will talk with Emma and [[get back to you]] today by email.”\n\n“Good. You are polite on the phone, Ms. Sato. That is rare.” He hung up.\n\nThe price was wrong? Yuki stood up quickly. She had to find Emma — now."},{"title":"The Online Meeting","text":"Friday, nine fifty in the morning. The phone rang. It was Mr. Baker.\n\n“Ms. Sato? Is Emma at her desk? I want a quick word before the meeting.”\n\n“Yes. One moment, please. I'll [[put you through]].”\n\nAt ten, the online meeting started. Emma, Yuki, and Daniel sat together. Mr. Baker's face appeared on the screen. His mouth moved, but there was no sound.\n\n“Mr. Baker, [[can you hear me]]?” Emma said. “I think [[you're on mute]].”\n\nMr. Baker clicked something, and suddenly his voice was very loud. “Ah, sorry. Now?”\n\n“Perfect,” Emma said. “First, about page five — you were right. There was a mistake in the price. One zero too many. We fixed it. Let me [[share my screen]] and show you the new page.”\n\nThe new page appeared. Mr. Baker read it slowly. “Nine hundred thousand yen... Yes. That is correct.”\n\nThen his picture froze. “Mr. Baker? [[You're breaking up]],” Daniel said. “Can you turn off your camera? The sound will be better.”\n\nThe camera went off, and his voice came back clearly. “Better? Good. The contract is fine. Send the final version today.”\n\n“We will,” Emma said. “Yuki is taking the [[minutes]], and Daniel will [[follow up]] by email this afternoon.”\n\n“[[Sounds good]].”\n\n“[[Sorry to interrupt]],” Yuki said quietly, “but is the deadline still the end of the month?”\n\n“It is. Good question, Ms. Sato.” For the first time, Mr. Baker almost smiled. “Emma, your new person is careful. I like careful people. Please [[pass on]] my thanks to your team. And next month, come to Kobe — all of you. Ms. Sato too.”\n\nEmma looked at Yuki. Yuki looked back. A business trip to Kobe?"}],"g":{"Thank you for calling":["表現","お電話ありがとうございます","会社で電話を受けたときの第一声の定番。Thank you for calling ABC Company. How may I help you? までをワンセットで覚えましょう。Hello. だけで出るより格段にプロフェッショナルに聞こえます。","Thank you for calling ABC Travel. How may I help you?"],"How may I help you":["表現","どのようなご用件でしょうか","電話や受付で用件を尋ねる丁寧な定番。How can I help you? より may の方がフォーマルです。「ご用件は何ですか」を What do you want? と直訳すると非常に失礼なので注意。","Good afternoon, sales department. How may I help you?"],"May I ask who's calling":["表現","どちら様でしょうか","電話で相手の名前を尋ねる最も丁寧な形。Who are you? は詰問調でNGです。少し短く Who's calling, please? も使えますが、May I ask を付けると社外対応にふさわしい丁寧さになります。","May I ask who's calling, please?"],"I'm afraid":["表現","あいにく、申し訳ないのですが","悪い知らせを切り出すクッション表現。I'm afraid he's in a meeting.（あいにく会議中です）のように使い、sorry より軽く、ビジネス電話の必須表現です。「怖い」という意味ではない点に注意。","I'm afraid the manager is out of the office today."],"urgent":["形容詞","至急の・緊急の","It's urgent.（急ぎの用件です）は電話・メールの頻出表現で、件名の Urgent: もよく見ます。ただし多用すると信頼を失うので、本当に急ぎのときだけ使うのがマナーです。","I have an urgent message for Mr. Lee."],"hold the line":["表現","電話を切らずに待つ","Could you hold the line, please?（そのままお待ちください）は電話特有の決まり文句。カジュアルには Hold on, please. も使えます。「ラインを保持する」と直訳で考えず、丸ごと覚えましょう。","Please hold the line while I transfer your call."],"call back":["句動詞","折り返し電話する","「折り返します」は I'll call you back.。「折り返しのお電話」を return call などと直訳せず、この句動詞で表すのが自然です。Can I call you back in ten minutes? も便利。","She is out now. Can she call you back this afternoon?"],"Would you like to leave a message":["表現","ご伝言を承りましょうか","電話の相手が不在のときの定番。伝言を「受ける」側は take a message、「残す」側は leave a message と動詞が変わる点がポイントです。Can I take a message? も同じ場面で使えます。","He is in a meeting now. Would you like to leave a message?"],"as soon as possible":["表現","できるだけ早く","メールでは ASAP と略される頻出表現。ただし顧客や目上の人への依頼に使うと命令調に響くことがあり、より丁寧にしたいときは at your earliest convenience を使います。","Could you send me the file as soon as possible?"],"could you spell that for me":["表現","つづりを教えていただけますか","電話で名前や会社名を正確に聞き取るための必須表現。聞き取れないまま進めるより、確認する方がプロフェッショナルです。How do you spell your name? より柔らかく丁寧に響きます。","Sorry, could you spell that for me, please?"],"schedule":["動詞","（日程を）設定する","schedule a meeting（会議を設定する）のように動詞で使えると便利。「スケジュールを入れる」の感覚です。The call is scheduled for Friday.（金曜に予定されている）という受け身も頻出。","Let's schedule a call for next Monday."],"I'm calling about":["表現","〜の件でお電話しました","電話をかけた側が名乗った直後に用件を切り出す定番。I'm calling about the invoice.（請求書の件でお電話しました）のように言うと話が早く、相手にも親切です。regarding を使うとよりフォーマル。","Hello, I'm calling about my order."],"available":["形容詞","都合がつく・手が空いている","日程調整の最重要単語。Are you available on Friday?（金曜はご都合いかがですか）。free より丁寧で、人にも会議室にも使えます。「空いてる？」の感覚で覚えましょう。","Are you available for a short call tomorrow?"],"Let me check":["表現","確認させてください","即答できないときに間を取りつつ、きちんと調べる姿勢を示す一言。Let me check my calendar.（予定を確認しますね）、Let me check with my manager.（上司に確認します）と後ろを変えて幅広く使えます。","Let me check my schedule and get back to you."],"push back":["句動詞","（日程を）後ろ倒しにする","会議や締め切りを遅い日時に動かすこと。Can we push back the meeting?（会議を後ろにずらせますか）。前倒しは move up。「後ろへ押す」イメージで覚えると混同しません。","Can we push back our meeting by one hour?"],"reschedule":["動詞","日程を変更する","予定を組み直すときの丁寧な動詞。I'm sorry, but I need to reschedule.（申し訳ありませんが日程変更をお願いします）はビジネスメールの定型。change the date より一語でスマートです。","I'm afraid we need to reschedule our appointment."],"work for you":["表現","（日時が）ご都合に合う","Does Friday work for you?（金曜で大丈夫ですか）は日程調整の超定番。この work は「働く」ではなく「うまくいく・都合が合う」の意味です。返事は That works for me.。","Does three o'clock work for you?"],"invite":["名詞","（会議の）招待・招待状","ビジネスでは send a calendar invite（カレンダーの会議招待を送る）のように名詞で頻出。OutlookやGoogleカレンダーの招待メールを指す今どきの定番用法です。動詞の invite（招待する）と区別しましょう。","I'll send you a calendar invite for Friday's meeting."],"confirm":["動詞","確認する・確定する","check が「調べる」なのに対し、confirm は「間違いないと認めて確定する」こと。I'd like to confirm our meeting tomorrow.（明日の打ち合わせの確認です）は前日確認の定番です。","I'm writing to confirm our appointment on Monday."],"get back to you":["表現","折り返し連絡する・改めて返答する","電話に限らず「確認して後ほどご連絡します」の万能表現。I'll get back to you by Friday. のように期限を添えると信頼感が増します。answer you later という直訳より断然自然です。","I'll check with my team and get back to you by tomorrow."],"put you through":["表現","（電話を）おつなぎする","電話の取り次ぎの決まり文句。I'll put you through to the sales department.（営業部におつなぎします）。connect you でも通じますが、put through が最も定番です。","One moment, please. I'll put you through to Mr. Tanaka."],"can you hear me":["表現","聞こえますか","オンライン会議の音声確認の第一声。Do you hear me? と言うと「聞いてるのか」という詰問調になり得るので、can を使うのが自然です。Can you see my screen? とセットで覚えましょう。","Hello? Can you hear me OK?"],"you're on mute":["表現","ミュートになっていますよ","オンライン会議で最も出番の多い一言。mute はマイクオフの状態で、You're muted. とも言います。解除してもらうときは Could you unmute yourself? と続けます。","Sorry, we can't hear you — you're on mute."],"share my screen":["表現","画面を共有する","オンライン会議の基本操作。Let me share my screen.（画面を共有しますね）と宣言してから操作するのがスムーズ。共有をやめるときは stop sharing です。","Let me share my screen so you can see the slides."],"You're breaking up":["表現","音声が途切れています","通信が不安定で相手の声が途切れ途切れのときの定番。break up には「別れる」の意味もありますが、通話では「音声が途切れる」。Could you say that again?（もう一度お願いします）とセットで使います。","Sorry, you're breaking up. Could you say that again?"],"minutes":["名詞","議事録","会議の記録は minutes と言い、常に複数形。take the minutes（議事録を取る）で覚えます。「分」と同じつづりなので初見では戸惑いますが、ビジネス必須語。「議事録」を memo と言わないこと。","Ken will take the minutes at today's meeting."],"follow up":["句動詞","追って連絡する・後追い確認する","会議や商談の後に、確認やお礼の連絡を続けること。I'll follow up by email.（追ってメールします）。日本語の「フォローする（助ける）」の意味では使わないので注意。名詞形は follow-up。","I will follow up with you next week about the price."],"Sounds good":["表現","いいですね・それで結構です","提案への軽い同意の定番で、That sounds good to me. の略。ややカジュアルなので、社外への正式な同意には That would be great. や Certainly. も使い分けると好印象です。","Lunch at noon? Sounds good."],"Sorry to interrupt":["表現","お話し中にすみません","会議で発言に割り込むときのクッション表現。Sorry to interrupt, but... と続けます。質問があるのに黙っているより、この一言を添えて発言する方が英語の会議では高く評価されます。","Sorry to interrupt, but could you repeat the last number?"],"pass on":["句動詞","（伝言などを）伝える・取り次ぐ","pass on the message（伝言を伝える）、pass on my thanks（感謝を伝えておいてください）のように、受け取ったものを別の人に渡すニュアンス。tell より「取り次ぎ」の感じが出ます。","I'll pass on your message to the manager."]}},{"id":"bb1-luggage","level":"B1","title":"Lost Luggage, Found Opportunity","titleJa":"ロストバゲージと大きなチャンス","blurb":"初めての海外出張でシカゴに飛んだ森健二が、ロストバゲージの危機を乗り越え、大型商談のチャンスをつかむまでを描くビジネスドラマ。","chapters":[{"title":"Trouble at O'Hare","text":"Kenji Mori stood at baggage carousel six at Chicago O'Hare, watching the same three suitcases go around and around. His own bag — the gray hard case with the product samples for tomorrow's meeting — was nowhere. It was his first overseas business trip, and it was already going wrong.\n\nHe hurried to the baggage service counter. “Excuse me. [[I'm afraid]] my suitcase didn't arrive. Flight NH112 from Tokyo. It's a gray hard case with a red belt.”\n\nThe agent typed for a moment. “I'm sorry, sir. It looks like your bag never left Tokyo. These things happen when flights [[run into]] delays. We can deliver it to your hotel tomorrow afternoon.”\n\n“Tomorrow afternoon? But I have a client meeting at ten in the morning,” Kenji said, trying to keep his voice calm. “Is there any way to [[sort out]] an earlier delivery?”\n\n“Let me check the next flight. Please [[bear with me]] for a moment.” She studied her screen. “The morning flight lands at 8:40. Best case, your bag reaches your hotel by 9:30. I can't promise anything, but we'll do our best.”\n\nKenji filled out the form, found a quiet corner, and called Emma Clark, the account manager from the U.S. office who would join him at tomorrow's visit to Brightline Foods.\n\n“Emma, hi, it's Kenji. Sorry to call so late. I've landed, but my suitcase — with all the Brightline samples — is still in Tokyo. It might arrive by 9:30 tomorrow, but the meeting starts at ten.”\n\n“Okay, don't panic. Thanks for the [[heads-up]],” Emma said. “Here's the plan: [[in the meantime]], I'll print extra spec sheets tonight, and if it comes to the [[worst-case scenario]], we present with photos and courier the samples to David next week. Not perfect, but we can [[make it]] work.”\n\n“Thank you, Emma. I know I'm asking a lot [[on such short notice]].”\n\n“That's what teammates are for. Now get some sleep — you sound exhausted. And [[keep me posted]] about the bag.”\n\nIn the taxi line, his phone buzzed. A message from his boss in Tokyo, Ms. Sato: “How was the flight? By the way, David Reyes just emailed me. He wants to move tomorrow's meeting up to 9:00. Can you handle it?”\n\nKenji stared at the screen. Nine o'clock — thirty minutes before his samples could possibly arrive."},{"title":"The Nine O'Clock Meeting","text":"Kenji woke at five, too nervous to sleep. He had asked the front desk to call him the second his bag arrived. At seven he met Emma in the hotel lobby.\n\n“I called the airline [[first thing in the morning]],” he said. “The bag made the 8:40 flight, but with the meeting moved to nine, we won't have it in time.”\n\n“Then we plan without it. Coffee first, then let's [[go over]] the agenda,” Emma said, opening her laptop. “You open with the company introduction, and I'll cover logistics and pricing. And remember — David's biggest [[pain point]] is late deliveries from his current supplier. Everything we say should connect back to that.”\n\nAt 8:55 they were sitting in Brightline's meeting room, and at 9:00 sharp David Reyes walked in, tall and unsmiling. As they shook hands, Kenji's phone flashed silently in his pocket: “Bag delivered to hotel.” Thirty minutes too late. He took a slow breath.\n\n“Thank you for seeing us earlier than planned, Mr. Reyes. Our samples are still traveling, so today I'll use photos instead. First, let me [[walk you through]] our production process, and then Emma will cover logistics.”\n\nThe presentation went better than Kenji had feared. When he finished, David leaned back and crossed his arms.\n\n“So, [[in a nutshell]], you're telling me you can cut our lead time from six weeks to three. How?”\n\n“By holding safety stock at our Ohio warehouse,” Kenji said. “And [[going forward]], that stock protects you from any delay — even the kind my suitcase is having right now.” For the first time, David laughed.\n\n“Fair enough. And the cost? Just give me a [[ballpark figure]].”\n\n“Roughly eight percent below your current contract,” Emma said. “We'll [[follow up]] with the exact numbers by Friday, together with the samples.”\n\n“Do that. I want our engineers to see them.” David stood up. “I think we're [[on the same page]] on the basics. If anything comes up before Friday, who do I contact?”\n\n“Feel free to [[reach out]] to either of us anytime,” Emma said, handing him her card.\n\nDavid paused at the door. “One more thing. Are you two free for dinner tonight? There's a steakhouse I like on Rush Street — and something I'd rather discuss outside this building.”\n\nIn the elevator, Emma whispered, “When a client says that, it's either very good news or very bad news.”"},{"title":"Steak and a Secret","text":"The steakhouse was warm and loud, full of Friday-evening energy. David ordered for the table and turned to Kenji. “First time in Chicago?”\n\n“First time in America, actually. My colleagues told me to practice [[small talk]] on the plane, so I prepared three topics: weather, baseball, and food.”\n\nDavid grinned. “That's the most honest thing I've heard all week. Well, you picked the right city for two of the three.” The joke helped [[break the ice]], and soon they were comparing Chicago deep-dish pizza with Osaka okonomiyaki, and David was telling stories about his trip to Japan in 2019.\n\n“By the way, dinner is [[my treat]] tonight,” David added. “House rule: I buy the first one. You buy the second — in Tokyo.”\n\nWhen the plates were cleared, David's tone changed. “All right, let's [[get down to business]]. What I'm about to say stays between us for now. Brightline is reviewing every supplier contract next quarter. Not just the parts you quoted today — everything. If your Friday proposal is strong, you won't be bidding for one contract. You'll be bidding for five.”\n\nKenji put down his glass. “Five contracts. Honestly, [[off the top of my head]], I can't tell you whether our factory could triple capacity by spring. I'd need to confirm with our production team before promising anything.”\n\n“Good,” David said. “The last supplier promised everything at the dinner table and delivered half of it. I'd rather hear a careful yes next week than a fast yes tonight. If this works, it should be a [[win-win]]: you grow, and [[in the long run]] we get one reliable partner instead of five average ones.”\n\nEmma raised her glass. “Then let's drink to careful yeses.”\n\nOutside, the night air was cool. David shook their hands. “Have a good flight home, Kenji — and [[safe travels]] to your samples too, wherever they are tonight. Let's [[keep in touch]]. I'll be waiting for that proposal on Friday.”\n\nIn the taxi, Kenji drafted a message to Ms. Sato three times before sending it: “Meeting went well. Dinner went better. Possible five-contract opportunity. Need capacity numbers by Thursday. Will call you in the morning.”\n\n“Now we can [[call it a night]],” Emma said. “Tomorrow, the real work starts.” Kenji looked out at the river of city lights. His suitcase was finally waiting at the hotel — and somewhere in a folder on David's desk, so was the biggest deal of his career."}],"g":{"I'm afraid":["表現","残念ながら〜です、申し訳ないのですが","悪い知らせや断りを柔らかく伝える前置き。「恐れ入りますが」に近く、I'm afraid we can't accept that. のように使います。「怖い」という直訳で覚えていると使いどころを逃しがちですが、ビジネスでは謝罪より頻繁に登場する丁寧表現です。","I'm afraid the manager is not available today."],"run into":["句動詞","（問題などに）ぶつかる、偶然出会う","トラブルに「遭遇する」定番の句動詞。We ran into a technical issue. のように、意図せず問題が起きたニュアンスを出せます。日本人は meet a problem と直訳しがちですが、不自然に聞こえるので run into が自然です。","We ran into some problems during testing."],"sort out":["句動詞","解決する、整理してかたづける","問題を「なんとか処理する」というカジュアル寄りの口語。solve より日常的で、イギリス英語圏で特によく使われます。「ソートする（並べ替える）」の意味だけで覚えていると会話で戸惑うので注意。","Don't worry, we'll sort out the schedule issue tomorrow."],"bear with me":["表現","少々お待ちください、ご辛抱ください","確認や作業で相手を待たせるときの丁寧なひと言。電話やプレゼンで Please bear with me. と言えば「少しお時間ください」の意味になります。wait a moment より柔らかく、聞き手への配慮が伝わります。","Please bear with me while I find the file."],"heads-up":["名詞","事前の知らせ、注意喚起","「前もって知らせておくね」という軽い予告。Thanks for the heads-up.（知らせてくれてありがとう）はチャットの定番返しです。日本語の「一報」に近く、advance notice より口語的でチーム内連絡に最適。","Just a heads-up: the office will close early on Friday."],"in the meantime":["副詞","その間に、それまでの間","何かを待つ間に別の行動をとると伝える接続表現。「とりあえずその間はこうしましょう」と代替案を示すときに便利です。during that time と直訳するより、この一語でスマートにつながります。","The report isn't ready yet. In the meantime, please review the draft."],"worst-case scenario":["名詞","最悪の場合、最悪のシナリオ","リスクを見積もるときの定番語。In the worst-case scenario, we lose a week. のように使い、冷静に備えている印象を与えます。「最悪」を the worst と単独で言うより、この形で覚えると会議でそのまま使えます。","In the worst-case scenario, we will need two more weeks."],"make it":["表現","うまくやり遂げる、間に合う、都合がつく","make it work（何とかうまくいかせる）、make it to the meeting（会議に間に合う）など万能な口語。Can you make it? だけで「来られる？」の意味になります。「作る」と直訳すると意味が取れない、会話頻出の表現です。","The traffic was bad, but we made it to the airport on time."],"on such short notice":["表現","急な連絡にもかかわらず、直前のお願いで","急な依頼を詫びたり感謝したりする決まり文句。Thank you for meeting us on such short notice. は突然のアポの冒頭あいさつの定番です。「急で申し訳ありませんが」をそのまま英訳するより、この形が自然で丁寧。","Thank you for joining the call on such short notice."],"keep me posted":["表現","進捗を随時知らせてください","「何か動きがあったら教えてね」というカジュアルで前向きな依頼。上司や同僚への締めのひと言として万能です。Please report to me. と言うと硬く高圧的に響くので、この表現を使うと関係が柔らかくなります。","Keep me posted on the delivery status."],"first thing in the morning":["表現","朝一番に","「明日の朝一でやります」に完全対応する定番句。I'll send it first thing in the morning. は締め切り交渉でも便利です。early in the morning より「他の何よりも先に」という優先度のニュアンスが強いのがポイント。","I'll call the client first thing in the morning."],"go over":["句動詞","ざっと確認する、見直す","資料や予定を「一緒に確認する」ときの句動詞。Let's go over the agenda. は会議冒頭の定番です。check と言うより「順を追って目を通す」ニュアンスが出て、打ち合わせの場面で自然に響きます。","Let's go over the contract before the meeting."],"pain point":["名詞","悩みの種、（顧客の）課題","営業やマーケティングで頻出の「顧客が困っている点」。相手の pain point を押さえた提案は刺さる、という文脈で使います。「痛い点」と直訳せず、「課題」「不満」と理解するとビジネス記事もすっと読めます。","Our new service solves the biggest pain point for small businesses."],"walk you through":["句動詞","順を追って説明する","手順や資料を「一つずつ丁寧に案内する」プレゼンの定番。Let me walk you through the process. は explain より親切で聞き手に優しい響きです。「歩かせる」と直訳すると意味不明になる、覚え得の表現。","Let me walk you through the new system step by step."],"in a nutshell":["表現","要するに、ひと言で言えば","長い話を短くまとめる合図。In a nutshell, we need more time. のように結論を先に出せます。「ナッツの殻の中に入るほど小さく」が語源で、to summarize より口語的。会議の締めで使うと話が引き締まります。","In a nutshell, the project was a success."],"going forward":["副詞","今後は、これから先は","「今後の方針として」を示すビジネス頻出語。Going forward, we'll meet weekly. のように改善策とセットで使います。in the future より「今この瞬間から変える」という実務的なニュアンスが強いのが特徴。","Going forward, please submit reports by Friday."],"ballpark figure":["名詞","概算、ざっくりした数字","正確でなくてよいから大体の金額・数量を知りたいときの定番。Can you give me a ballpark figure? は見積もり交渉の必須フレーズです。「だいたいでいいので」を about でごまかすより、この語を使うと交渉慣れした印象に。","Can you give me a ballpark figure for the renovation cost?"],"follow up":["句動詞","追って連絡する、後追いで対応する","会議や商談の後に「続きの連絡をする」定番。I'll follow up by email. で「詳細はメールで追送します」の意味になります。日本語の「フォローする」は英語の follow（後をついていく）とずれるので、必ず up を付けるのがコツ。","I'll follow up with you after I check the details."],"on the same page":["表現","認識が一致して、同じ理解で","「全員の認識を揃える」ことを表すイディオム。Are we on the same page?（認識合ってますか？）は会議の確認フレーズとして超頻出。「同じページ」と直訳せず「目線合わせ」と捉えると使いどころが分かります。","Let's have a quick call to make sure we're on the same page."],"reach out":["句動詞","連絡を取る、声をかける","contact のカジュアルで温かい言い換え。Feel free to reach out anytime. は名刺交換後の定番の締めです。「手を伸ばす」という原義どおり、こちらから歩み寄る親しみが出るのが contact との違い。","Please reach out to our support team if you have questions."],"small talk":["名詞","雑談、世間話","商談前の軽い会話のこと。make small talk（雑談をする）の形で使います。欧米ビジネスでは信頼構築の重要ステップで、「小さい話」と侮らず、天気・食・スポーツなど鉄板ネタを準備しておくのが賢明です。","We made small talk about the weather before the meeting."],"break the ice":["表現","場の緊張をほぐす、口火を切る","初対面の堅い空気を和らげる行為を指すイディオム。icebreaker（アイスブレイク）の動詞版で、A joke helped break the ice. のように使います。日本の会議用語「アイスブレイク」の元がこれ、と覚えると定着します。","She told a funny story to break the ice at the workshop."],"my treat":["表現","私のおごりです","It's my treat. / Dinner is my treat. で「ここは私が払います」。I will pay. と言うより軽やかでスマートな響きです。逆に相手におごられたら Thank you, next one's on me.（次は私が）と返すのが定番の流れ。","Let's get lunch — it's my treat today."],"get down to business":["表現","本題に入る","雑談を切り上げて仕事の話を始める合図。Let's get down to business. は会議や商談の切り替えフレーズの決定版です。「ビジネスに降りる」と直訳せず、「さて本題ですが」に相当すると覚えましょう。","We only have an hour, so let's get down to business."],"off the top of my head":["表現","ぱっと思いつく限りでは、うろ覚えですが","正確な確認なしで即答するときの前置き。Off the top of my head, it's around 10%. のように「後で確認します」とセットで使うと誠実な印象に。即答を求められて困ったときの逃げ道としても優秀です。","Off the top of my head, I'd say we have about fifty clients."],"win-win":["名詞","双方に利益のある状況","交渉で「どちらも得をする」結果を指す定番語。a win-win situation の形が最頻出です。日本語でも「ウィンウィン」として定着していますが、英語では It's a win-win. と名詞で言い切る使い方が自然。","The partnership was a win-win for both companies."],"in the long run":["表現","長い目で見れば、長期的には","目先ではなく将来の利益を語るときの決まり文句。It costs more now, but saves money in the long run. のような対比構文で威力を発揮します。「長い走りで」と直訳せず「長期的には」と一発変換で覚えましょう。","Investing in training pays off in the long run."],"safe travels":["表現","道中お気をつけて","出張や旅行に出る人への定番の別れのあいさつ。Have a safe trip. とほぼ同義で、メールの締めにも Safe travels! と一言添えられます。日本語の「お気をつけて」をそのまま Be careful. と訳すと事故を心配しているようで不自然。","Safe travels, and see you at the conference next month."],"keep in touch":["表現","連絡を取り合う","別れ際の「また連絡しましょう」の定番。Let's keep in touch. は商談後・退職時・イベント後など万能です。社交辞令にも本気の関係維持にも使える、contact より温度のある表現。","It was great meeting you — let's keep in touch."],"call it a night":["表現","今夜はこの辺で切り上げる","その日の活動を終わりにする口語表現。昼間の仕事なら call it a day（今日はここまで）になります。「夜と呼ぶ」と直訳では意味不明ですが、飲み会や残業の切り上げ時にネイティブが必ず使う便利フレーズ。","It's almost midnight — let's call it a night."]}},{"id":"bb1-atlas","level":"B1","title":"Project Atlas: The Deadline Shuffle","titleJa":"プロジェクト・アトラス：締切交渉の一週間","blurb":"社内ポータル開発チームのPM田中由紀が、突然の締切前倒しを進捗会議・メール・チャットを駆使して乗り切る奮闘記。","chapters":[{"title":"The Monday Stand-up","text":"Yuki Tanaka had run the Project Atlas stand-up every Monday for three months, and she could predict the first minute perfectly: Marcus Lee would join from Singapore exactly on time with a black coffee, and Priya Sharma would appear from Bangalore thirty seconds late with an enormous cup of chai. Project Atlas — a new online portal where clients could track their orders — was the company's first fully remote project, and Yuki was its project manager.\n\n“Morning, everyone. Quick [[status update]] round first, then blockers. Priya, you start.”\n\n“Design is [[on track]],” Priya said. “The dashboard screens are done, and I'll finish the order-tracking pages this week. One small thing I want to [[flag]]: the client logo files we received are low resolution. Someone needs to request better ones.”\n\n“Noted. Marcus?”\n\nMarcus sighed. “Honest answer? The API work is [[behind schedule]]. About four days. The inventory system is older than I expected, and every connection needs special handling. Right now it's the biggest [[bottleneck]] in the whole project.”\n\n“Four days,” Yuki repeated, writing it down. “Can you recover if we get you some help?”\n\n“Maybe. Does anyone have [[bandwidth]] to take the testing off my plate? If I can hand that over, I can focus on the integration itself.”\n\n“I'll ask Kenta from the platform team,” Yuki said. “He knows the old system well, and I'll [[loop in]] his manager today so it's official. Marcus, I need you to [[take ownership]] of the integration end to end — you decide the order of the work, and you tell me the moment anything slips. No surprises.”\n\n“Deal,” Marcus said. “Honestly, that's a relief.”\n\n“Three [[action item]]s, then. One: I request Kenta by today. Two: Marcus sends me a recovery plan by Wednesday. Three: Priya emails the client about the logo files. Anything else before we [[wrap up]]?”\n\n“Yes — when is the launch, finally?” Priya asked. “My calendar still says September 1.”\n\n“September 1. Eight weeks. Tight but doable,” Yuki said, and closed the call feeling almost optimistic about the week ahead.\n\nTen minutes later, an email from Director Okada landed in her inbox, marked with a red exclamation point. The subject line read: “Atlas launch — new date: August 15. Please confirm today.” Yuki read it twice. Two weeks earlier — with a schedule that was already four days late."},{"title":"Negotiating in Writing","text":"Yuki spent an hour drafting her reply to Director Okada, deleting more sentences than she kept. Negotiating a deadline with a director was hard enough in Japanese; in the company's official English, it felt like defusing a bomb. Finally, she pressed send.\n\n“Dear Ms. Okada,\n\nThank you for the update on the launch date. [[Please find attached]] a revised schedule showing two options. Option A keeps the full feature set and needs the original September 1 date. Option B launches on August 15 with core features only, moving the reporting functions to a later release.\n\nTo be transparent: the API integration is currently four days behind, so August 15 with the full scope is not realistic. I would rather tell you this now than surprise you in August.\n\nCould we take 30 minutes tomorrow to decide together? I will confirm the details tonight and [[get back to you]] with exact dates for each option [[by end of day]].\n\nBest regards,\nYuki”\n\nWhile she waited, she opened the team chat.\n\nYuki: “Marcus — if the launch moved to Aug 15, what would you need?”\n\nMarcus: “A time machine. Failing that: we [[prioritize]] the three core API endpoints, and I build a [[workaround]] for the reporting data — a nightly file transfer instead of a real-time connection. Ugly but stable. That could [[buy us some time]] until the real integration is ready.”\n\nYuki: “How ugly, exactly?”\n\nMarcus: “Users see yesterday's data instead of live data. For version one, most clients won't even notice.”\n\nYuki: “OK. Write it up as Option B. I need it [[no later than]] noon tomorrow — Okada will want details.”\n\nThen she messaged Priya: “Just a [[gentle reminder]] about the logo email to the client — did it go out? Also, could you [[double-check]] that the dashboard works without the reporting widgets? We may launch without them.”\n\nPriya replied with a thumbs-up, then: “Logo email sent this morning. I'll check the dashboard tonight. One question — who will [[sign off on]] the final designs if the scope changes? I don't want to build the August screens twice.”\n\n“Okada does,” Yuki typed. “Speaking of Okada...”\n\nAt 6:40 p.m., the director's reply arrived. It was only two lines long: “Good analysis. My office, 8:30 tomorrow — bring both options. There is a reason for the new date that I could not put in an email.”\n\nYuki closed her laptop slowly. In three years at the company, Okada had never written a sentence like that."},{"title":"Eight Thirty with Ms. Okada","text":"At 8:28 the next morning, Yuki was in Director Okada's office with a single sheet of paper: both options, side by side. Okada poured two coffees and skipped the small talk entirely.\n\n“Before you present, you deserve the context,” Okada said. “Kenji Mori's team is close to a very large deal with Brightline Foods in Chicago. On August 20, their procurement director visits Tokyo, and a live demo of the Atlas portal is part of the pitch. If Atlas looks good, it helps close five contracts at once. That is why the date moved — and it stays inside this room for now.”\n\nYuki nodded slowly. Suddenly the impossible deadline had a face and a reason. “Then here's what's [[on the table]],” she said, sliding the sheet across the desk. “Option A: full features, September 1 — too late for your demo. Option B: core features by August 15, with reporting data updated nightly instead of in real time.”\n\nOkada studied the page. “What if we [[meet halfway]]? The demo is on the 20th, not the 15th. Take the extra five days — but the demo itself must be flawless.”\n\n“Five more days helps a lot. But I want to be clear about one thing,” Yuki said. “The team will push hard, but I won't let them [[cut corners]] on testing. A crash during the demo would be worse than a missing feature.”\n\n“Agreed. That's exactly the answer I wanted to hear. What about the reporting module — can we show even a small piece of it?”\n\n“A static preview screen, maybe. It's a [[quick win]] — one day of Priya's time, and the demo looks complete.”\n\n“Do it. And who presents on the day?”\n\n“Good question, but let's [[take it offline]] — I'll set up a separate meeting with Kenji's team once he lands from Chicago.”\n\nOkada glanced at the clock. “Then let's [[recap]]. Core portal ready by August 20, nightly data, static preview of reporting, full launch September 15. And the [[next steps]]?”\n\n“I brief the team at ten, send you a revised plan tomorrow, and we start weekly demo rehearsals. And [[moving forward]], you'll get a two-line status email from me every Friday. No surprises.”\n\n“Then we're [[in good shape]]. Yuki — I know the next six weeks are [[crunch time]] for your team. When this is over, dinner is on the company.”\n\nThe next two weeks flew by in a blur of rehearsals and late-night fixes. Then, on August 19 — the evening before the demo — Yuki was printing the agenda when her phone lit up with a message from Marcus: “Call me as soon as you see this. The demo server just went down — and I don't think it's our code.”"}],"g":{"status update":["名詞","進捗報告、近況報告","会議やメールで「現状どうなっているか」を共有する定番語。Can you give me a status update? はプロジェクト管理の必須フレーズです。「報告」を report と硬く訳すより、日常の進捗共有にはこちらが自然。","Please send me a status update by Friday."],"on track":["表現","予定どおり進んで、順調で","計画に対して遅れがない状態。We're on track for the launch. のように使い、反対は off track。「線路の上にいる」イメージで、日本語の「オンスケ（オンスケジュール）」に相当する最頻出の進捗表現です。","The project is on track to finish next month."],"flag":["動詞","注意点として挙げる、指摘しておく","問題や懸念に「旗を立てて」見えるようにするイメージの動詞。I want to flag one risk. のように会議で使うと、責めずに注意喚起できます。「指摘する」を point out とだけ覚えている人は、この一語を足すと表現が締まります。","I'd like to flag a potential issue with the budget."],"behind schedule":["表現","予定より遅れて","進捗遅延を客観的に伝える定番。two days behind schedule のように遅れ幅を前に置けます。「遅れてすみません」と謝罪から入るより、まず事実をこの表現で共有するのが英語会議の流儀です。反対は ahead of schedule。","The construction is three weeks behind schedule."],"bottleneck":["名詞","ボトルネック、進行を妨げる要因","瓶の首のように流れを細くする「詰まりどころ」。The approval process is the bottleneck. のように原因特定の文脈で使います。日本語でも定着していますが、英語では人に対しても使える点がポイント。","Slow approvals are the main bottleneck in our process."],"bandwidth":["名詞","（人の）作業余力、リソース","本来は通信帯域ですが、ビジネスでは「引き受ける余裕」の意味で頻出。I don't have the bandwidth this week. は「今週は手が回りません」の丁寧な断り方です。busy と言うより角が立たない便利語。","Do you have the bandwidth to review this document today?"],"loop in":["句動詞","（人を）情報共有の輪に加える","メールのCCに入れたり会議に呼んだりして「話に加える」こと。I'll loop in the legal team. のように使います。日本語の「巻き込む」を involve と訳すと重い場面でも、loop in なら軽やかに共有ニュアンスが出ます。","Please loop in Sarah when you reply to the client."],"take ownership":["表現","責任を持って引き受ける、当事者意識を持つ","タスクの「持ち主」として最後まで面倒を見ること。評価面談でも take ownership of your work は褒め言葉の定番です。「責任を取る＝辞任する」の take responsibility とは違い、前向きな主体性を表します。","She took ownership of the problem and fixed it quickly."],"action item":["名詞","アクションアイテム、宿題事項","会議で決まった「誰が・いつまでに・何をやるか」の項目。議事録の最後に action items をリスト化するのが英語圏の会議作法です。日本語の「宿題」「持ち帰り事項」に当たる、議事進行の必須語。","Let's list the action items before we end the meeting."],"wrap up":["句動詞","締めくくる、終わりにする","会議や作業を「まとめて終える」定番句動詞。Let's wrap up. で「そろそろ終わりましょう」の合図になります。finish より柔らかく、wrap-up meeting（総括会議）のように名詞でも使える万能選手。","Let's wrap up the discussion and move to lunch."],"Please find attached":["表現","添付ファイルをご確認ください","ビジネスメールで添付を案内する最も伝統的な定型文。ややフォーマルで、カジュアルなら I've attached... / Attached is... も使えます。「添付します」を I attach と現在形で書くと不自然なので、この定型ごと覚えるのが安全です。","Please find attached the minutes from today's meeting."],"get back to you":["表現","折り返し連絡する、改めて回答する","即答できないときの「確認して戻ります」。I'll get back to you by tomorrow. と期限を添えるのがビジネスの作法です。日本語の「持ち帰って検討します」に最も近い口語で、answer later より圧倒的に自然。","Let me check with my team and get back to you tomorrow."],"by end of day":["表現","今日中に、本日の終業までに","メールやチャットで EOD と略される締め切り表現。by end of day Friday のように曜日も付けられます。「今日中」を within today と直訳すると通じないので、この形で丸ごと覚えるのが必須です。","Please submit your timesheet by end of day."],"prioritize":["動詞","優先順位を付ける、優先する","限られた時間で「何を先にやるか」を決める動詞。We need to prioritize the core features. のように使います。「優先します」を make it first などと訳すより、この一語で意思決定の場面が引き締まります。","We need to prioritize tasks for the next release."],"workaround":["名詞","回避策、応急処置","根本解決ではないが「とりあえず動かす」ための代替手段。IT業界の頻出語で、a temporary workaround の形が定番です。日本語の「暫定対応」に相当し、solution（恒久対策）と区別して使うのがプロの流儀。","There's a simple workaround until the bug is fixed."],"buy us some time":["表現","時間を稼ぐ","根本解決までの猶予を作ること。This workaround will buy us some time. のように応急処置とセットで頻出します。「時間を買う」という直訳イメージのまま使える珍しい表現で、buy time だけでも通じます。","Sending a draft first will buy us some time to finish the details."],"no later than":["表現","遅くとも〜までに","締め切りを厳格に示すフォーマル表現。no later than noon on Friday のように使い、by より「これを過ぎたら困る」という強さが出ます。契約書や依頼メールで見かけたら「厳守」のサインだと読み取りましょう。","Please return the signed contract no later than March 31."],"gentle reminder":["表現","念のためのお知らせ、リマインド","催促を柔らかくする魔法の前置き。Just a gentle reminder that... で「恐縮ですが再度のご連絡です」の丁寧さが出ます。日本語の「念のため再送します」に相当し、Did you forget? と書くのは絶対NGという場面で必須。","Just a gentle reminder that the survey closes tomorrow."],"double-check":["動詞","再確認する、念のため確かめる","一度確認したものをもう一度確かめること。Could you double-check the numbers? は依頼の定番です。「ダブルチェック」は日本語でも通じますが、英語では動詞として使うのがポイントで、check again より自然に響きます。","Please double-check the address before sending the package."],"sign off on":["句動詞","承認する、最終OKを出す","責任者が正式に「これで進めてよし」と認めること。Who signs off on the budget? のように承認者を確認する場面で頻出です。日本の「決裁」「ハンコをもらう」に相当し、approve よりも口語的。","The director needs to sign off on all major purchases."],"on the table":["表現","検討の対象になって、提案されて","選択肢や提案が「テーブルの上に載っている＝検討中」という交渉用語。All options are on the table. は政治ニュースでも頻出です。逆に off the table は「その選択肢はなし」。日本語の「俎上に載せる」とほぼ同じ発想で覚えやすい表現。","A price discount is still on the table if you order early."],"meet halfway":["表現","歩み寄る、妥協点を見つける","お互いが条件を譲って中間で合意すること。Let's meet halfway. は値引きや納期の交渉で便利なひと言です。「妥協する」を compromise とだけ言うより、双方が動く前向きなニュアンスが出ます。","They wanted $500 and we offered $300, so we met halfway at $400."],"cut corners":["表現","手を抜く、品質を犠牲にして近道する","時間やコストを省くために本来必要な手順を飛ばすこと。ほぼ常に否定的で、Don't cut corners on safety. のように使います。「角を切る」という直訳では通じない、品質議論の頻出イディオム。","If we cut corners on testing, we'll pay for it later."],"quick win":["名詞","すぐに成果が出る施策、手軽な成功","少ない労力で早く効果が見える改善のこと。プロジェクト初期に quick wins を作って信頼を得る、という文脈で頻出です。日本語の「即効性のある打ち手」に当たり、easy success と言うより断然プロらしい語。","Updating the website's homepage is a quick win we can finish this week."],"take it offline":["表現","その話は会議の外で別途やる","全員に関係ない議題を「後で当事者だけで話そう」と切り出す会議定番句。Let's take it offline. と言えば脱線を防ぎつつ角が立ちません。「オフラインで＝ネットを切って」ではなく「この場の外で」の意味なので注意。","This is getting detailed — let's take it offline after the meeting."],"recap":["動詞","要点をおさらいする、まとめ直す","会議の最後に決定事項を短く確認すること。Let me recap what we agreed. は議事進行の締めの定番です。summarize より軽くて口語的で、名詞としても a quick recap の形でよく使います。","Before we finish, let me recap the main decisions."],"next steps":["名詞","次のステップ、今後の進め方","会議の締めに必ず登場する「では次に何をするか」。What are the next steps? と聞けば話が具体的な行動に落ちます。日本語の「今後の対応」に相当し、議事録の見出しにもそのまま使える定番語。","Let's agree on the next steps before everyone leaves."],"moving forward":["副詞","今後は、これからは","「この時点から先はこうする」と方針転換を宣言する表現。Moving forward, we'll test everything twice. のように使います。going forward とほぼ同義で、from now on よりビジネスらしい響きになるのがポイント。","Moving forward, all requests must go through this form."],"in good shape":["表現","良い状態で、順調で","仕事や計画が「問題ない状態」にあること。The report is in good shape. のように進捗確認の返答で便利です。「良い形」と直訳せず「仕上がり良好」と捉えると、体調にも書類にも使える万能さが分かります。","The presentation is in good shape for tomorrow."],"crunch time":["名詞","正念場、追い込みの時期","締め切り直前の全力疾走期間を指す口語。It's crunch time for the team. のように使い、繁忙の共有や励ましに便利です。日本語の「山場」「追い込み」に相当し、busy season より切迫感が伝わります。","It's crunch time — the deadline is only three days away."]}},{"id":"bb2-shipment","level":"B2","title":"Nineteen Days","titleJa":"残された十九日 ― 納期遅延クレームの現場から","blurb":"納期遅延に激怒するロンドンの顧客を前に、大阪の営業マネージャー・ケンジが謝罪の言葉と行動で信頼回復に挑む三幕のドラマ。","chapters":[{"title":"The Seven O'Clock Call","text":"Kenji Mori had barely sat down at his desk in Osaka when his phone lit up. The caller ID read Marcus Webb — Brightway Retail, London. It was 7:02 in the morning in Japan, which meant Marcus was calling at eleven at night, his time. That was never a good sign.\n\n“Kenji. Tell me the container is on the water.” Marcus's voice was flat and cold, the way it went when he was too angry to shout.\n\n“Marcus, good morning. [[I'm afraid]] I don't have the latest tracking update in front of me yet, but—”\n\n“Then let me save you the trouble. It isn't. Your shipment is still sitting in Kobe, and my launch is in nineteen days. Nineteen. We built an entire spring campaign around your components, and right now I have empty shelves and a marketing budget burning a hole in my pocket.”\n\nKenji's stomach tightened. Promise nothing you cannot keep, he told himself. “[[I completely understand your frustration]], Marcus, and I want to be straight with you. If the container hasn't left, then we have [[let you down]], and that is on us, not on the shipping line.”\n\n“Don't give me the polished version. Somebody over there [[dropped the ball]], and I want to know who.”\n\n“You deserve a real answer, not a guess made under pressure. Please [[bear with me]] for a few hours while I [[get to the bottom of]] this. I'm treating it [[as a matter of urgency]] — you will have facts and dates from me by your morning.”\n\nThere was a long pause. When Marcus spoke again, his voice was quieter but somehow harder. “Kenji, [[with all due respect]], I've heard that speech before. From your predecessor, in fact. If this goes wrong, I'll have no choice but to [[escalate]] the matter to your director — and to put next year's contract out for tender.”\n\n“That's a fair warning, and I won't pretend it isn't serious. Give me until nine o'clock your time. If I haven't called by then, escalate.”\n\n“Nine o'clock. And Kenji — [[off the record]]? I like working with you. But my CEO doesn't care who I like.” The line went dead.\n\nKenji exhaled slowly and looked up to find his manager, Ayaka Sato, standing beside his desk with a printout. Her face told him the news before she did.\n\n“You heard all that?” he asked.\n\n“Enough of it,” she said. “And it's worse than he thinks. The container isn't just delayed, Kenji. Half the order failed the final quality inspection on Friday afternoon, and nobody [[flagged]] it to sales.”\n\nKenji stared at her. Nineteen days. A furious client. And a truth that would make the delay look like the good news. “So when I call him back,” he said slowly, “I won't be explaining a late shipment. I'll be explaining why he might not get one at all.”\n\n“Exactly,” Ayaka said. “Which is why we're going to tell him everything — before he finds it out for himself.”"},{"title":"The Whole Truth","text":"By eight o'clock, a small crisis team had gathered around the whiteboard: Kenji, Ayaka, and Goro Ishida, the head of quality assurance. The board already told an ugly story.\n\n“Walk us through it, Ishida-san,” Ayaka said. “And no [[sugarcoating]]. We'll be repeating every word to the customer.”\n\nGoro didn't flinch. “The [[root cause]] is a coating defect. Our subcontractor switched resin suppliers last month to cut costs and never notified us. The new resin becomes brittle below minus ten degrees. Final inspection caught it on Friday — 4,800 units out of 9,600 failed.”\n\n“And why did sales hear about it from an angry customer instead of from you?” Kenji asked.\n\n“The inspection report went to a shared inbox on Friday evening,” Goro admitted. “No one was assigned to act on it over the weekend. It was [[a breakdown in communication]] — plain and simple, and mine to fix.”\n\nAyaka wrote three headings on the board: What happened. Why. What next. “Kenji, when you call Marcus, we [[come clean]] about all of it, including the part that embarrasses us. If he hears one version now and a different version later, this relationship is finished.”\n\nAt nine o'clock London time, Kenji dialed. He didn't wait to be attacked. “Marcus, I promised you facts. Some of them are worse than what you knew last night, so I'd rather you heard everything from me directly.” He laid it all out: the resin, the failed inspection, the report nobody read. He kept his voice level and blamed no one he couldn't name.\n\n“Half the order,” Marcus repeated. “Half.”\n\n“Yes. The 4,800 units that passed can ship tomorrow. As for the rest — we [[take full responsibility]]. The subcontractor was our choice and our risk, not yours. Our performance has [[fallen short of]] the standard you're entitled to expect, and I'm not going to hide behind our supply chain.”\n\nMarcus was silent for a moment. “I'll say this much, Kenji. You're the first supplier who has ever phoned me to make bad news worse on purpose. Strangely enough, that buys you a little time. What exactly do you propose to do with it?”\n\n“You'll have a written plan by tonight, and I'd like to present a full recovery proposal in person. Until then I'll [[keep you in the loop]] every day — even on days when the only update is that nothing has changed.”\n\nThat evening, Kenji drafted the formal letter with Ayaka reading over his shoulder.\n\nDear Mr. Webb,\n\n[[Please accept our sincere apologies]] for the delay to order BR-2214 and for the disruption it has caused to your launch preparations. We are implementing immediate [[corrective measures]] to [[rectify]] the situation, and [[moving forward]], no order will leave our factory without a signed quality release.\n\nHe read it twice, pressed send, and waited. Marcus's reply landed within the hour. One line: “Plan received. Be in London on Friday at ten. You'll have one hour — and my CEO will be in the room.”"},{"title":"One Hour in London","text":"The boardroom at Brightway Retail had a glass table, a view of the Thames, and no coffee — a message in itself, Kenji suspected. Marcus sat across from him. Beside Marcus sat Diane Foster, the CEO, reading Kenji's proposal with a pen in her hand.\n\n“Thank you for giving us this hour,” Kenji began. “We're here because we failed you, so I won't waste your time on excuses. I'm here to show you how we intend to [[make it up to you]], and how we'll make sure this can never happen again.”\n\nHe walked them through the plan: the 4,800 good units would arrive Monday by air freight, [[at our own expense]]. The replacements, re-manufactured with the original resin, would follow in two air shipments, the last landing five days before launch. On top of that, a fifteen percent discount on the entire order [[as a goodwill gesture]].\n\nDiane looked up for the first time. “Mr. Mori, a discount doesn't stock my shelves. What happens if the replacement batch fails inspection too?”\n\nDirect. No cushion. Kenji was ready for it. “A fair challenge. [[Would it help if]] we added a penalty clause — say, two percent of the order value for every day past the guaranteed dates? Then you wouldn't have to trust our promises. You could [[hold us accountable]] in writing.”\n\nDiane's pen stopped moving. “Most suppliers would run from a clause like that.”\n\n“[[It goes without saying]] that we would prefer never to pay it. But we understand that trust is rebuilt through actions, not adjectives. We know we have to [[win back your trust]] one delivery at a time. If this were only about price, you could find a cheaper supplier tomorrow.”\n\nMarcus leaned forward. “And the famous shared inbox?”\n\n“Fixed structurally, not politely. We've [[put safeguards in place]] so that any failed inspection now triggers a same-day call to the customer — from me personally, not from a mailbox. You'll also have a named escalation contact available around the clock until your launch.”\n\nDiane closed the folder. “Mr. Mori, [[I appreciate your candor]]. When Marcus told me a supplier had phoned to volunteer bad news, I assumed it was a negotiating trick. I'm still not certain it wasn't. But your penalty clause tells me you believe your own schedule.” She stood. “Marcus, keep the contract. One condition: if anything slips before the launch, we [[walk away]]. No meetings. No second hour.”\n\nWhen the door closed behind her, Marcus allowed himself a small smile. “You realize you just [[went the extra mile]] straight into a clause your finance team will hate.”\n\n“Ayaka approved it on the flight over. She says trust is cheaper to keep than to buy back.”\n\nMarcus laughed for the first time in a week. “Monday, then. And Kenji — the autumn order was about to go out to tender. Send me your quote first.”\n\nOutside, in the London drizzle, Kenji texted Osaka: Contract safe. Autumn quote requested. Tell Ishida-san his whiteboard saved us."}],"g":{"I'm afraid":["表現","残念ながら〜です","悪い知らせをやわらげる定番のクッション表現で、フォーマル度は中〜高。Unfortunately より会話的で、いきなり「No」や「できません」と言うより角が立ちません。口頭・メールの両方で毎日のように使われます。","I'm afraid the manager is not available today."],"I completely understand your frustration":["表現","ご不満はよくわかります","クレーム対応の初動で相手の感情をまず受け止める共感表現。単なる I understand より completely と frustration を明示する分、真剣さが伝わります。直後に but で言い訳を続けると逆効果なので、事実確認や謝罪につなげるのが鉄則。","I completely understand your frustration, and we will fix this today."],"let you down":["句動詞","(人を)失望させる、期待を裏切る","期待に応えられなかったことを率直に認める、感情のこもった表現。disappoint より人間的な温かみがあり、口頭での謝罪に誠意がにじみます。公式な謝罪文では fail to meet your expectations のようなフォーマルな言い換えが適切。","We promised same-day support, and we let you down."],"dropped the ball":["表現","へまをした、対応を怠った","やるべきことを怠ったことを指すカジュアル寄りのイディオム。社内や気心の知れた相手には率直さが伝わる一方、フォーマルな謝罪文には不向きで、その場合は failed to act などに言い換えます。","Someone dropped the ball on the follow-up email."],"bear with me":["表現","少々ご辛抱ください","調査や作業に時間がかかるとき、相手に忍耐をお願いする丁寧な決まり文句。please wait より柔らかく、フォーマル度は中程度。長く待たせる場合はこれだけでは不十分で、具体的な期限とセットで使うと信頼されます。","Please bear with me while I check the system."],"get to the bottom of":["表現","真相を突き止める","問題の根本まで徹底的に調べるという強い決意を示すイディオム。investigate より口語的で本気度が伝わり、クレーム対応の初動に最適。カジュアルすぎることはなく、経営層との会話でも使えます。","We will get to the bottom of this billing error."],"as a matter of urgency":["表現","緊急案件として","フォーマル度の高い表現で、最優先で対応すると約束する場面で使います。as soon as possible は日常的で軽く響きがちですが、こちらは公式文書や深刻なクレーム対応にふさわしい重みがあります。","Please review the contract as a matter of urgency."],"with all due respect":["表現","お言葉ですが、失礼ながら","相手に敬意を示しつつ反論を切り出す外交的な前置き。You're wrong と直接言うのを避けられますが、使い方次第では皮肉に響くため多用は禁物。フォーマルな会議や目上の相手への異議申し立てで効果的です。","With all due respect, I read the data differently."],"escalate":["動詞","(問題を)上位者に上げる","問題を上司や上位部門に引き上げるビジネス標準語で、フォーマル度は中〜高。complain to your boss のような感情的な響きがなく、手続きとして冷静に伝えられるのが利点。脅しに聞こえないよう、期限や条件とセットで使うのが上手な使い方。","If we can't resolve it today, I'll escalate it to the director."],"off the record":["表現","ここだけの話だが、非公式に","公式な立場を離れて本音を伝える合図。交渉やクレームの緊張を一時的に緩め、人間関係を保つ効果があります。カジュアル寄りで、書面に残せない発言に限って使うこと。between you and me より「記録に残さない」ことを意識した響きがあります。","Off the record, I think the deadline is unrealistic."],"flagged":["動詞","(問題を)報告した、注意喚起した","問題や懸念に印を付けて関係者に知らせる意味のビジネス頻出動詞。report より軽く、warn より中立的。早めに flag する姿勢は国際的なチームで高く評価され、逆に flag しなかったことは重大な過失と見なされます。","She flagged the budget issue early in the project."],"sugarcoating":["名詞","オブラートに包むこと","悪い情報を甘く言い換えてごまかすこと。no sugarcoating で「包み隠さず話せ」という指示になります。口語的でカジュアル寄りの語ですが、社内の危機対応会議では率直さを求める合図として効果的。フォーマルな文書では candidly などで言い換えます。","Give me the facts with no sugarcoating."],"root cause":["名詞","根本原因","品質管理・障害対応の標準用語で、表面的な reason と区別して「なぜ起きたのかの大元」を指します。フォーマル度は高く、報告書や顧客説明で root cause を特定できているかどうかが信頼性を左右します。","The root cause of the outage was a server misconfiguration."],"a breakdown in communication":["表現","連絡の行き違い、情報伝達の不備","個人を名指しせずに伝達ミスを説明できる外交的な定型句で、フォーマル度は高め。ただし責任回避の常套句にも聞こえるため、続けて具体的な再発防止策を示さないと誠意を疑われます。somebody's fault と言うよりはるかに安全。","The delay was caused by a breakdown in communication between teams."],"come clean":["表現","すべて正直に打ち明ける","隠していた事実を包み隠さず認める口語イディオム。confess ほど重くなく、tell the truth より「これまで言えていなかった」含みがあります。社内の作戦会議で使うのに適し、顧客向けの公式文書では be fully transparent などに言い換えます。","It's time to come clean about the schedule delay."],"take full responsibility":["表現","全面的に責任を負う","ビジネス謝罪の最上級表現。I apologize より一歩踏み込み、原因の帰属まで自ら引き受ける宣言です。誠意は最大限伝わる一方、法的責任を認めたと解釈される恐れもあるため、実務では事実確認を終えてから使うのが鉄則。","We take full responsibility for the shipping error."],"fallen short of":["表現","(基準・期待に)達しなかった","期待や基準に届かなかったことを認める、フォーマルで品位のある言い回し。failed と言い切るより外交的でありながら、責任逃れには聞こえない絶妙な丁寧度で、謝罪文の定番。目標未達の報告にも使えます。","Our results have fallen short of the quarterly target."],"keep you in the loop":["表現","逐一情報を共有する","進捗を継続的に知らせると約束する口語的ビジネス表現。update you regularly とほぼ同義ですが、より親しみがあり「情報の輪に入れておく」ニュアンス。フォーマルな文書では keep you informed が無難です。","I'll keep you in the loop on the hiring process."],"Please accept our sincere apologies":["表現","心よりお詫び申し上げます","書面謝罪の最上級定型文で、フォーマル度は最高レベル。口頭の I'm sorry や We apologize よりはるかに重く、公式なお詫び状や重大クレームへの返信で使います。日常の小さなミスに使うと大げさに響くので注意。","Please accept our sincere apologies for the inconvenience caused."],"corrective measures":["名詞","是正措置","問題の修正と再発防止のための具体的な対策を指すフォーマルな用語。品質管理や監査の文脈で標準的に使われ、fix や solution より公式で計画性が伝わります。謝罪とセットで示すと「口だけではない」誠意を演出できます。","The factory introduced corrective measures after the audit."],"rectify":["動詞","是正する、正す","fix のフォーマル版で、書面や公式な場で「誤りを正す」ことを指します。correct とほぼ同義ですがやや硬く、謝罪文で用いると誠実で職業的な印象に。日常会話で使うと堅苦しく聞こえます。","We will rectify the invoice error by Friday."],"moving forward":["表現","今後は","「これからは」と未来に焦点を移す転換フレーズ。from now on より柔らかくビジネス的で、過去の失敗の議論を引きずらず再発防止策へ話を進めたいときに効果的。多用すると責任回避に聞こえる点には注意。","Moving forward, all changes will require written approval."],"make it up to you":["表現","埋め合わせをする","与えた迷惑を行動で償うと申し出るときの定番表現。compensate you より温かく人間的で、口頭での信頼回復に向きます。ただし具体策を伴わないと軽い社交辞令に聞こえるため、必ず提案とセットで使うこと。","Let me make it up to you with a complimentary upgrade."],"at our own expense":["表現","当社の費用負担で","費用を自社が持つことを明言するフォーマルな表現。for free よりも「本来かかる費用をこちらが負う」という覚悟が伝わり、補償提案の説得力を高めます。契約文書でもそのまま使える硬さがあります。","We will replace the damaged parts at our own expense."],"as a goodwill gesture":["表現","誠意のしるしとして","法的義務ではなく善意で行う補償・譲歩であることを示す定型句で、フォーマル度は高め。この一言を添えると、値引きや無償対応が「当然の権利」ではなく「特別な誠意」だと位置づけられ、悪しき前例になるのを防げます。","As a goodwill gesture, we waived the cancellation fee."],"Would it help if":["表現","〜すればお役に立ちますか","仮定法を使ったソフトな提案の代表格。We will do X と言い切るより押しつけがましくなく、相手に決定権を渡す外交的な聞き方です。緊張した交渉の場を和らげる効果が高く、Shall I...? よりも相手のニーズを起点にした響きになります。","Would it help if we extended the deadline by a week?"],"hold us accountable":["表現","私たちに責任を果たさせる","約束を守らせ、守れなければ責任を取らせるという意味のフォーマルな表現。blame と違い、事後の非難ではなく事前の約束と検証の仕組みを指します。自ら「われわれを縛ってほしい」という文脈で使うと、強い誠意と自信が伝わります。","The new KPIs will hold us accountable for quality."],"It goes without saying":["表現","言うまでもなく","当然の前提を丁寧に確認する前置きで、フォーマル度は中〜高。obviously は相手を見下す響きが出ることがありますが、こちらは礼儀正しく共通認識を確認できます。プレゼンや交渉の合意形成に便利です。","It goes without saying that all data will remain confidential."],"win back your trust":["表現","信頼を取り戻す","失った信頼を努力して回復するという決意表明。regain より感情に訴える力があり、口頭の謝罪や信頼回復プレゼンのクライマックスに置くと効果的。安売りすると空虚に響くため、具体的な行動計画とセットで使うこと。","We are determined to win back your trust."],"put safeguards in place":["表現","再発防止の仕組みを講じる","問題を防ぐ恒久的な仕組みを導入するというフォーマルな定型句。take measures より「制度として組み込む」ニュアンスが強く、再発防止の説明に最適。put ... in place の型は system や process にも応用できます。","We have put safeguards in place to prevent double billing."],"I appreciate your candor":["表現","率直に話してくれたことに感謝します","相手の率直さを評価するフォーマルな一言。Thanks for being honest より格調高く、経営層同士の会話や厳しいやり取りの後で関係を修復する効果があります。candor は honesty と違い「言いにくいことをあえて言う率直さ」を指します。","I appreciate your candor about the project risks."],"walk away":["句動詞","(交渉・取引から)手を引く","交渉や契約を打ち切って立ち去ること。cancel the contract より口語的で、交渉用語としては「これ以上譲歩しないなら取引をやめる」という最後のカードを指します。自分の walk-away point を事前に決めておくのは交渉の基本。","If the price goes higher, we'll simply walk away."],"went the extra mile":["表現","期待以上の努力をした","求められる水準を超えてまで尽くすという定番イディオム。do your best より具体的に「基準+α」を示し、顧客対応や人事評価で頻出します。カジュアルとフォーマルの中間で、ほぼどんなビジネス場面でも使えます。","Our support team went the extra mile to solve the issue."]}},{"id":"bb2-candidate","level":"B2","title":"The Internal Candidate","titleJa":"社内公募 ― ユキ、交渉のテーブルへ","blurb":"社内公募の面接に挑んだアナリストのユキが、内定を勝ち取り、人生初の給与交渉へと踏み出すキャリアの転機の物語。","chapters":[{"title":"Room 12F","text":"The notice had said 2:00 p.m., Room 12F, forty-five minutes. Yuki Hasegawa arrived early with a folder she didn't need; after four years as a marketing analyst at Meridian Foods, she knew her numbers by heart. What she didn't know was whether they would let her stop being the numbers person.\n\nInside sat Daniel Cho, head of the Global Innovation Team in Singapore, and Priya Nair from HR. Daniel skipped the small talk. “Yuki, thanks for applying. Let's dive in. [[Walk me through]] the matcha latte project — your version, not the press release.”\n\n“Honestly? Three months before launch, it was failing,” Yuki said. “Retail buyers were lukewarm. The concept had been designed by head-office people for head-office people. So I [[spearheaded]] store visits in twelve cities and found the problem wasn't the taste but the shelf placement. Then I pulled together a [[cross-functional]] team from sales, supply chain and design, even though officially I had no authority.”\n\n“And the hardest part?” Priya asked.\n\n“[[Stakeholder buy-in]]. The sales director had publicly backed the original plan, so I had to change his mind without making him lose face. I asked him to co-present the new data. It worked — the launch beat its target by forty percent.”\n\nPriya's follow-up came fast. “You were an analyst on that project. Why should we believe you can lead one?”\n\nThe direct version of the question she had expected in a politer form. Good, she thought. “That's fair. My title said analyst, but I chose to [[take ownership of]] the outcome, not just the spreadsheet. I already have three launches [[under my belt]] as the numbers person. What I'm asking for now is to be the accountable one. And because I know our systems, our data and our people, I could [[hit the ground running]].”\n\nDaniel leaned back. “Singapore is a small team. No analysts to hide behind. You'd be presenting to regional vice presidents in your second week. Frankly, some strong head-office people sink out there.”\n\n“I know. That's partly why I applied. For four years I've been [[playing to my strengths]], and it would be very comfortable to do that for four more. I'd rather [[step out of my comfort zone]] now, while the price of failing is a bruised ego and not a whole career.”\n\n“Last one,” Daniel said. “A vice president rejects your data in a meeting. Publicly. What do you do?”\n\n“I don't try to win the argument in the room; I win it in the follow-up. I'd acknowledge the concern, offer to go through the methodology afterwards, and keep the meeting moving. Three launch crises have taught me to [[think on my feet]] without getting defensive.”\n\nDaniel and Priya exchanged an unreadable glance. “We'll be in touch by Friday,” he said.\n\nIn the corridor, Priya caught up. “You did well in there. [[Between you and me]], there are two names left on the list — and the other one has already done this exact job at a competitor.”"},{"title":"An Offer and a Weekend","text":"The call came on Friday at 5:40, just as Yuki had given up on it. “Yuki, I'll put you out of your misery,” Daniel said. “The panel was unanimous. The role is yours if you want it.”\n\nHer heart jumped. “Thank you — yes. I mean, I'm absolutely [[over the moon]].” She winced; that probably wasn't how product managers spoke to their directors. But Daniel just laughed.\n\n“Good. Priya will send the formal offer tonight with the full [[compensation package]]. Take the weekend to read it properly. And Yuki — the other candidate had more experience. We chose potential. Consider that [[a vote of confidence]], and also a bar we expect you to clear.”\n\nThe email arrived at seven. Grade M2. Base salary up eight percent. A one-time relocation allowance. Reply requested by Wednesday. Yuki read it three times. The title thrilled her; the numbers quietly worried her. She had seen what rents in Singapore looked like.\n\nOn Saturday she met Okada-san, her first boss, now retired and cheerfully immune to company politics. “Eight percent is decent for an internal move, isn't it?” Yuki said. “Part of me thinks I should just accept. I don't want to [[rock the boat]] before I've even started.”\n\nOkada-san stirred her coffee, unhurried. “[[Don't sell yourself short]]. No serious company withdraws an offer because a candidate asked professional questions about pay. Have you checked the [[market rate]] for product managers in Singapore?”\n\n“...Not yet.”\n\n“Then you're negotiating blindfolded. [[Do your homework]] first. If people hired from outside earn twenty percent more at the same grade, an eight percent raise means you'd be [[leaving money on the table]] for years — every future increase gets calculated from this starting number.”\n\n“But it feels ungrateful. They took a risk on me.”\n\n“Gratitude and arithmetic are different subjects,” Okada-san said. “Be warm in tone and firm on substance. Ask questions instead of making demands. Never bluff about an offer you don't have. And whatever they agree to, [[get it in writing]].”\n\nYuki spent Sunday with salary surveys, cost-of-living calculators, and two former colleagues in Singapore. The picture sharpened: comparable roles paid fifteen to twenty percent above her offered base, and Meridian's own external hires at M2 received a housing allowance that her offer letter never mentioned.\n\nThat night she wrote to Priya, deleted the draft twice — the first version sounded like a demand, the second like an apology — and finally settled on something in between:\n\nDear Priya,\n\nThank you again for the offer — I'm genuinely excited about the role. Before I formally accept, [[I was wondering if]] we could schedule a short call to discuss a few details of the package. I'd like to make sure we [[start off on the right foot]] in every sense.\n\nThe reply arrived Monday at 9:02. “Of course — 4 p.m. today? And one thing before we speak, Yuki: the number in your offer letter wasn't Daniel's first proposal. You should hear what happened to it.”"},{"title":"Four O'Clock with HR","text":"Priya opened the video call with the story she had promised. “Daniel proposed a twelve percent increase. Finance capped it at eight — standard policy for internal transfers, nothing to do with your value. I'm telling you this so you know where the [[wiggle room]] is and where it isn't.”\n\n“Thank you for being so open,” Yuki said, recalibrating. Pushing on the base now meant fighting a policy, not a person. “Then let me be equally open. I've researched the market. Comparable M2 roles in Singapore pay fifteen to twenty percent above my offered base, and I understand our own external hires at this grade receive a housing allowance. [[In light of]] Singapore's cost of living, the total package is [[a sticking point]] for me — as it stands, the promotion would work out as a pay cut in real terms.”\n\n“That's a fair reading of the numbers,” Priya said. “I can't move the base. But let's see how else we might [[close the gap]]. What matters most to you?”\n\nYuki had ranked her requests the night before. “Three things: housing, timing, and a review. First — [[would you be open to]] extending the external-hire housing allowance to my case? If a permanent allowance isn't possible, we could [[split the difference]]: the full allowance for my first year, half for the second, then nothing.”\n\nPriya typed something. “Creative. Housing at the external rate for two years, tapering — I can probably get that approved. Timing?”\n\n“The letter asks me to relocate in four weeks, but my current team's biggest campaign of the year lands in six. They trained me, and I'd rather not [[burn bridges]] on my way to the airport. Could we make it seven weeks?”\n\n“Daniel wanted you there yesterday, but he'll take quality over speed. Done. And the review?”\n\nYuki took a breath. This was the one she cared about. “Since the base is capped for internal transfers, [[would it be possible to]] agree now, in writing, to a performance review after six months — with an adjustment to the external M2 midpoint if I hit targets we define together? The company keeps its policy, I keep my motivation, and the risk sits entirely on my performance, which is exactly where I want it. A [[win-win]], I hope.”\n\nThere was a pause, and then Priya laughed. “Daniel told the panel, 'we're choosing potential.' I'll need his sign-off on the review clause, but between us? He'll enjoy saying yes. You've asked for accountability, not favors.”\n\nThe revised offer arrived Wednesday morning: the housing allowance, the seven-week start date, and the six-month review clause in black and white. Yuki read the final page twice, breathed out slowly, and [[signed on the dotted line]].\n\nDaniel's welcome email was a single sentence: “Week two, you present to the regional VPs — bring the matcha latte story.”\n\nYuki grinned and forwarded it to Okada-san with one line of her own: “Gratitude and arithmetic — I found room for both.”"}],"g":{"Walk me through":["表現","順を追って説明してください","手順や経緯を最初から説明してほしいときの定番依頼表現。explain より柔らかく協働的で、面接官や上司が詳細を引き出すときに多用します。フォーマル・カジュアルどちらの会議でも自然で、自分から Let me walk you through... と使えば丁寧な説明の予告にもなります。","Could you walk me through your decision process?"],"spearheaded":["動詞","先頭に立って推進した","プロジェクトを槍の穂先のように先導したという力強い動詞。led より主体性と開拓性が強調され、職務経歴書や面接の自己アピールで効果的。ただし実態が伴わないと誇張に聞こえるため、具体的な成果とセットで使うこと。","She spearheaded the company's first sustainability program."],"cross-functional":["形容詞","部門横断の","複数の部署をまたぐチームや取り組みを指すビジネス標準語で、フォーマル度は中〜高。面接では「他部門を巻き込んで動ける人材」であることを一語で示せます。with people from different departments と説明するより簡潔でプロフェッショナル。","He leads a cross-functional team of engineers and marketers."],"Stakeholder buy-in":["名詞","関係者の賛同・協力","利害関係者が計画に納得し、積極的に支持してくれる状態を指す用語。単なる agreement より「腹落ちして乗ってくれる」ニュアンスが強く、get buy-in from... の形で頻出。日本語の「根回し」に近い商習慣を英語で説明するのにも便利です。","We need stakeholder buy-in before changing the process."],"take ownership of":["表現","主体的に責任を持つ","業務や結果を「自分ごと」として引き受ける姿勢を表す高評価ワード。be responsible for が役割上の責任を指すのに対し、こちらは役割を超えて引き受ける主体性を含みます。面接や人事評価で最も好まれる表現の一つ。","She took ownership of the client's problem until it was solved."],"under my belt":["表現","(経験を)積んで","達成済みの経験や実績を「ベルトの下に収めた」と表すカジュアル寄りのイディオム。I have experience in... より生き生きとして、面接で実績を語るときにリズムが出ます。フォーマルな書面では experience in... が無難。","With two product launches under my belt, I'm ready for more."],"hit the ground running":["表現","即戦力として動き出す","着任初日から全速力で走り出せるという意味の頻出イディオム。start quickly より躍動感があり、転職・異動の面接での自己アピールの定番。採用側も「即戦力が欲しい」という意味で This role requires someone who can hit the ground running のように使います。","Thanks to the handover notes, I hit the ground running in my new role."],"playing to my strengths":["表現","自分の強みを活かすこと","得意分野で勝負するという意味のイディオムで、using my strengths より自然で口語的。基本はポジティブですが、文脈によっては「安全圏に留まる」という含みにもなるため、本編のように成長意欲と対比させると面接の回答に深みが出ます。","This project lets me play to my strengths in data analysis."],"step out of my comfort zone":["表現","安全圏から踏み出す","慣れた環境をあえて離れて挑戦するという定番表現。take on a challenge より心理的な勇気が強調され、成長意欲を示す面接回答で頻出します。やや使い古された感もあるため、具体的なリスクや理由を添えると説得力が増します。","I joined the overseas team to step out of my comfort zone."],"think on my feet":["表現","即座に機転を利かせる","準備のない状況でその場で考えて対応する能力を指すイディオム。react quickly より知的な柔軟性のニュアンスが強く、プレゼンの質疑応答や面接で重宝される資質を表します。カジュアル過ぎないので面接でそのまま使えます。","Sales calls taught me to think on my feet."],"Between you and me":["表現","ここだけの話","公式には言えない情報を打ち明ける前置きで、親密さを演出するややカジュアルな表現。off the record が記録や公式発言を意識するのに対し、こちらは純粋に個人間の内緒話という響き。多用すると口の軽い人物と見られるので注意。","Between you and me, the budget will be cut next quarter."],"over the moon":["表現","天にも昇るほど嬉しい","非常に喜んでいることを表すカジュアルなイディオム。very happy より感情豊かですが、フォーマルな文書には不向きで、口頭や親しい相手向き。かしこまった場では delighted がフォーマル版に当たります。","She was over the moon about the promotion."],"compensation package":["名詞","報酬パッケージ、待遇一式","基本給に加え賞与・手当・株式などを含む待遇全体を指す人事用語で、フォーマル度は高め。salary が基本給のみを指すのに対し、交渉でこの語を使うと「基本給以外の要素も交渉対象」という土俵を自然に作れます。","The compensation package includes stock options and housing support."],"a vote of confidence":["名詞","信任、信頼の表明","相手の能力を信じて任せるという意思表示。praise(称賛)と違い「将来への期待と信頼」を含むため、抜擢や承認の場面で使われます。フォーマル度は中〜高。反対の a vote of no confidence(不信任)とセットで覚えると便利。","Giving her the lead role was a vote of confidence from management."],"rock the boat":["表現","波風を立てる","安定した状況をあえて乱すことを指すイディオムで、否定文で「もめ事を起こしたくない」と使うのが典型。cause trouble より柔らかい口語表現です。交渉をためらう心理の説明によく登場しますが、正当な条件交渉は rock the boat には当たらないというのが欧米の通念。","I didn't want to rock the boat during my first week."],"Don't sell yourself short":["表現","自分を安売りするな","自分の価値を過小評価するなと励ます口語表現。be confident より具体的に「実力より低く見積もっている」ことを指摘します。給与交渉やキャリア相談での定番アドバイスで、目上から目下への助言として自然です。","Don't sell yourself short — ask for the salary you deserve."],"market rate":["名詞","市場相場","同種の職務やサービスに対する市場の標準的な給与・価格水準。交渉で感情論を避け、客観的な基準を持ち出すためのキーワードで、フォーマル度は高め。average salary と言うより交渉の場での説得力が違います。","Our offer is slightly above the market rate for this role."],"Do your homework":["表現","下調べをしておけ","事前の情報収集・準備をしておくことを指すイディオム。prepare より「調査に基づく準備」のニュアンスが強く、交渉や商談前の鉄則として頻出。口語的ですが、ビジネス会話で使っても失礼にはなりません。","Do your homework on the client before the first meeting."],"leaving money on the table":["表現","取れるはずの利益を取り損ねること","交渉すれば得られた条件を、要求しないまま手放すことを指す交渉用語の定番。lose money と違い「相手には払う用意があったのに」という含みがあり、給与交渉をためらう人への説得で最も効く一言。口語寄りですが実際の交渉の場で普通に使われます。","By not negotiating, he was leaving money on the table."],"get it in writing":["表現","書面で残してもらう","口頭の合意を文書化してもらうことを指す口語表現で、confirm in writing のカジュアル版。「相手を疑うようで失礼」と感じる必要はなく、欧米ではむしろプロフェッショナルな慎重さと受け取られます。","They promised a bonus, so make sure you get it in writing."],"I was wondering if":["表現","〜していただけないかと思いまして","依頼や相談を切り出す最も丁寧なクッション表現の一つ。過去進行形が遠慮がちな距離感を作り、Can we...? より押しつけがましさが大幅に減ります。目上への依頼や、給与のようなセンシティブな話題の切り出しに最適。","I was wondering if you could review my draft."],"start off on the right foot":["表現","幸先よくスタートする","関係や仕事を良い形で始めるというイディオムで、get off on the wrong foot(出だしでつまずく)の肯定版。新しい職場や取引の開始時に「最初が肝心」という気持ちを柔らかく伝えられ、条件交渉を前向きな行為として位置づける効果があります。","A welcome lunch helped us start off on the right foot."],"wiggle room":["名詞","交渉の余地、融通の幅","条件を動かせる余地を指すカジュアル寄りの交渉用語。room for negotiation と同義ですが、より口語的で率直な会話向き。フォーマルな文書では flexibility が無難です。どこに wiggle room があるかを見極めるのが交渉の第一歩。","There's some wiggle room on the delivery date."],"In light of":["表現","〜を踏まえて","事実や状況を根拠として示すフォーマルな前置き表現。because of より格調高く、交渉や報告書で「客観的な事情に基づく主張」という印象を与えます。considering のフォーマル版と覚えると使いやすい。","In light of the new data, we revised the forecast."],"a sticking point":["名詞","交渉の障害となる点","合意を妨げている特定の論点を指す交渉用語。problem と言うより中立的・技術的で、「ここさえ解決すれば前に進める」という建設的な響きがあります。deal-breaker(破談要因)ほど深刻ではない点も重要な違い。","The contract length remains a sticking point in the talks."],"close the gap":["表現","隔たりを埋める","双方の条件や認識の差を縮めること。compromise(妥協する)より前向きで、互いに歩み寄る協働的な響きがあります。交渉だけでなく、目標と実績の差を詰める文脈でも使える汎用表現。","Both sides worked hard to close the gap on price."],"would you be open to":["表現","〜をご検討いただく余地はありますか","相手の意向を打診する外交的な質問形。Will you...? より圧が弱く、断る余地を残すことでかえって相手が検討しやすくなります。交渉で新しい選択肢を提案するときの最重要フレーズの一つ。Are you willing to...? はやや詰問調になるので注意。","Would you be open to a later start date?"],"split the difference":["表現","間を取る、折半で手を打つ","双方の主張の中間で合意する交渉の定番イディオム。meet halfway と近いですが、金額や数値の「真ん中で決める」具体性があります。カジュアル寄りながら、実際の商談で頻繁に使われる実用表現。","They split the difference and agreed on $450."],"burn bridges":["表現","(関係を)修復不能にする","退職や交渉決裂の際に人間関係を壊してしまうこと。damage relationships より「後戻りできない」深刻さを含み、don't burn bridges は転職アドバイスの大定番。口語的ですがビジネス会話で広く通用します。","Leave politely — you never want to burn bridges."],"would it be possible to":["表現","〜することは可能でしょうか","依頼のフォーマル度が最も高いクッション表現の一つ。Can you...? が能力を問うのに対し、これは「可能性」を尋ねる形にすることで相手の面子を最大限守ります。難しい依頼や条件交渉の切り出しに最適。","Would it be possible to extend the deadline by two days?"],"win-win":["名詞","双方に利益のある結果","両者が得をする合意を指す交渉の基本概念。compromise が「互いに譲る」響きなのに対し、win-win は「互いに勝つ」前向きな枠組みを示します。便利な半面、多用すると軽く聞こえるため、根拠を添えて使うと効果的。","Flexible hours were a win-win for staff and management."],"signed on the dotted line":["表現","正式に契約書に署名した","契約書の署名欄(点線)にサインする、つまり最終的に合意することを表すイディオム。sign the contract より「決断を下した」というドラマ性があります。口語的な表現で、交渉の締めくくりの描写にぴったり。","After a week of talks, she finally signed on the dotted line."]}},{"id":"bc1-standoff","level":"C1","title":"The Zurich Standoff","titleJa":"チューリッヒの攻防","blurb":"大型供給契約をめぐり、強気の値下げ要求と他社カードを切る買い手に、決裂寸前の駆け引きで挑む日本企業の三日間を描く交渉ドラマ。","chapters":[{"title":"Opening Positions","text":"The ninth-floor conference room of the Hotel Baur au Lac offered a postcard view of Lake Zurich, but nobody at the table was admiring it. Kenji Aoki, Vice President of Global Accounts at Fujimoto Advanced Materials, squared his papers and silently rehearsed the number he could not say aloud: eleven percent. Anything deeper would gut the Osaka plant's margins for a decade.\n\nAcross the table sat Marcus Reeve, Chief Procurement Officer of Volta Dynamics, flanked by Sofia Lindqvist, his Swedish head of supply chain. His reputation preceded him across three industries: charming for exactly ten minutes, and the ten minutes were nearly up.\n\n“Kenji, dinner last night was superb,” Marcus began, closing his folder. “But we both have flights to catch, so let me [[cut to the chase]]. Volta is scaling to four gigafactories by 2029. We need a separator-film partner who can grow with us — at a price that makes that growth possible.”\n\n“That is precisely the partnership we came to discuss,” Kenji said, his tone deliberately unhurried.\n\n“Good. Then I'll [[put our cards on the table]].” Marcus slid a single sheet across the walnut. “Eighteen percent off current pricing, fixed for five years, plus exclusivity on the high-nickel line.”\n\nKenji let the sheet lie where it stopped. Beside him, Haruka Ito, Fujimoto's general counsel, went very still. Silence, Kenji had learned in rooms like this, was also an answer — one that cost nothing and conceded even less.\n\n“Is that a [[ballpark figure]],” he asked at last, “or a considered position?”\n\n“It's the number our model supports.”\n\n“Then let me be equally candid. Eighteen percent is a [[non-starter]]. Our raw-material costs have risen nine percent in two years. What you are describing is not a discount; it is a request that we subsidize your expansion.”\n\nSofia leaned in, her voice warmer by design. “Nobody is asking for a subsidy, Aoki-san. But you should know we have aggressive offers elsewhere. We would rather build this with you — you [[drive a hard bargain]], but your film has never failed us. Even that loyalty has a limit, though.”\n\nKenji inclined his head at the compliment and filed away the warning. Good cop, bad cop — familiar choreography, and no less effective for it. “Then let us look for [[common ground]] before we measure the distance between us. On volume, logistics, and contract length we can be creative. On unit price, considerably less.”\n\n“Price is the conversation, Kenji.” Marcus tapped the sheet. “Everything else is decoration.”\n\n“[[Correct me if I'm wrong]], Marcus, but your Nevada line stalled for six weeks last year when a cheaper supplier's film delaminated. Decoration, as you call it, is what kept your other lines running. Reliability has a price as well.”\n\nA muscle moved in Marcus's jaw. Sofia glanced at her notes — a tell. Nevada was a sore spot; he had chosen the example to [[read the room]], and the room had answered.\n\n“Let's not relitigate history,” Marcus said evenly. “The [[sticking point]] is simple: your price, or your competitors'. Exclusivity is our sweetener and our shield, and frankly, for us it is close to a [[deal-breaker]].”\n\n“Exclusivity without volume guarantees,” Haruka said, speaking for the first time, “is a one-way option. You would own our capacity without paying to reserve it.”\n\n“Then we have something to discuss tomorrow.” Marcus stood, ending the meeting almost before Kenji registered it. At the door he paused. “One more thing. We received a signed term sheet from Seoul this morning. I'd hate for you to fly home with the wrong impression of how much time we have.”\n\nThe door clicked shut behind him."},{"title":"Brinkmanship","text":"Kenji did not sleep much. At six he ran along the Limmat in the grey half-light, letting the cold rearrange his thinking. The Korean term sheet might be real; it might be theater. Either way it was [[leverage]], and Marcus had spent it deliberately — at the door, where no reply was possible.\n\nOver breakfast, he and Haruka war-gamed the day. “If the Seoul offer were as strong as he implies,” Haruka said, “they would have signed it and cancelled this trip. They are here. That fact is doing a lot of quiet work.”\n\n“Agreed. But we cannot build a five-year plan on calling it theater. Osaka needs this volume. Our [[bottom line]] is eleven percent. The board would swallow twelve with volume floors attached. Below that, walking is cheaper than signing.”\n\nAt nine, the choreography resumed — except Marcus had decided to [[play hardball]]. A copy of a term sheet, its key figures redacted, lay at each seat. He spoke of program deadlines, of board patience, of markets that punish sentiment. He never raised his voice; men who believe they hold the advantage rarely do.\n\n“Fifteen percent,” he concluded. “That's real movement, out of respect for the relationship. And I need exclusivity signed this week. Beyond that, I'm afraid it's [[take it or leave it]].”\n\nThe phrase hung in the air like smoke. Haruka wrote something. Sofia did not look up.\n\n“May we have the room for twenty minutes?” Kenji asked. Requests for a recess famously [[buy time]] — everyone knew it — but they also signal a decision being genuinely weighed, and Kenji wanted that signal sent.\n\nIn the corridor, Haruka spoke quietly. “The redactions are interesting. They hid the volume commitments and the duration. Strong numbers would have been left visible.”\n\n“So the Seoul sheet is real, but thin.” Kenji looked out at the lake. “He has overplayed it. The question is whether we can [[call your bluff]] — his bluff — in a way that still lets everyone [[save face]] afterward. If I humiliate him, we lose the deal even if we win the argument.”\n\nThey returned, and Kenji folded his hands. “Marcus, we have considered your position with the seriousness it deserves, and our answer is no. Not to the partnership — to the frame. Fifteen percent with uncompensated exclusivity asks us to carry the entire risk of your ramp. I don't believe you expect us to accept it. I believe you expect us to counter, and we will not negotiate against ourselves.”\n\n“Then make an offer.”\n\n“We made one in March, and it stands: eight percent, indexed to raw materials, with exclusivity priced separately. If the March terms are now [[off the table]] for you, say so plainly, and we will shake hands as friends and fly home.”\n\nMarcus studied him for a long moment. “You're prepared to lose Volta over three points of margin.”\n\n“We are prepared to survive it. There is a difference. My chief executive instructed me to reach an agreement — not to reach one at any price.” The words were mild; the meaning was not. This was the cliff edge — the moment a negotiation either finds a ledge or goes over. They had reached a genuine [[impasse]], and pretending otherwise would help no one.\n\nKenji stood and buttoned his jacket. “We will leave you to discuss it. Our flight is at seven. If we don't hear from you — no hard feelings, but we will [[walk away from the table]].”\n\nThe elevator doors had nearly closed when a hand caught them. Sofia, slightly out of breath, and alone.\n\n“Thirty minutes,” she said. “Not with Marcus. With me.”"},{"title":"The Eleventh Hour","text":"The hotel bar was nearly deserted at four. Sofia chose a corner table with sight lines to the door and ordered nothing.\n\n“What I am about to say, I will deny having said,” she began. “The Seoul film underperformed in our winter cycling tests. Marginally — but marginally is the word engineers use just before recalls. Marcus knows. He cannot admit it, because that term sheet is the only card he holds, and an hour ago you nearly forced him to play it.”\n\nKenji kept his expression neutral while the architecture of the week rearranged itself in his mind. “Why tell me this?”\n\n“Because if you fly home tonight, he signs with Seoul out of wounded pride, and in eighteen months their film fails and becomes my crisis. I am not betraying Marcus; I am rescuing him. There is a version of this deal in which everyone wins, and you two have been too busy fencing to design it.”\n\n“I'm listening.”\n\n“Give him a headline he can carry to his board. It does not have to be real money — it has to be a story. Let him announce fifteen percent; structure it so it is really twelve. He needs to win in the press release. You need to win in the appendix.”\n\nWhen the delegations reconvened at six, the weather in the room had changed, though only three people knew why. “Marcus, we have been talking past each other; I own my share of that,” Kenji opened. “Here is a structure. Twelve percent from day one, [[contingent on]] guaranteed minimum volumes. A further three points unlock when your annual offtake crosses the four-gigafactory threshold. If your growth story is real, you get your fifteen. If it is not, we have not financed a forecast.”\n\nMarcus was silent for a moment. “And exclusivity?”\n\n“Yours, on the high-nickel line — priced as a capacity reservation fee, refundable against orders. You are asking us not to sell to your rivals; we are asking you to pay for that option. That is negotiating [[in good faith]], not gouging. And one [[concession]] we have offered nobody else: joint development of the next-generation ceramic coating, your engineers embedded in our Osaka lab.”\n\nSofia asked, with professional blandness, “And the indexation formula?”\n\n“Symmetric. If raw-material prices fall, your price falls with them. We are asking for shelter, not a windfall.”\n\nMarcus rose and walked to the window. “You've just made it possible for me to say yes,” he said finally. “Suspicious and refreshing in equal measure.”\n\nWhat followed was two hours of unglamorous [[horse-trading]]: payment terms against warranty caps, audit rights against forecast obligations. Haruka would not [[back down]] on the termination clause until Volta's counsel surrendered it for quarterly reviews. Kenji offered to [[sweeten the deal]] with consignment stock in Nevada; in return, Marcus dropped his demand for most-favored-customer pricing.\n\nOnly payment terms remained. “Sixty days,” said Haruka. “Thirty,” said Volta's counsel, without conviction. Marcus waved a hand. “I'll [[meet you halfway]] on the reservation fee if you [[split the difference]] here. Forty-five days. Done?”\n\n“Done.”\n\nAt ten past nine, both teams stood. “We have an agreement [[in principle]],” Marcus announced. “The lawyers will need three weeks to [[hammer out]] the definitive contract, and they will discover seventeen problems none of us have imagined. Let them.” He extended his hand. “Shall we [[seal the deal]] the old-fashioned way?”\n\nKenji took it. Marcus's grip tightened, holding him there. “One thing you should know, since we are partners now. My board votes to ratify on Friday. A new director joined us last month — the former chief executive of your friends in Seoul.” He smiled and released Kenji's hand. “Wish me luck.”"}],"g":{"cut to the chase":["表現","前置きは省いて本題に入る","時間が限られた会議や交渉の冒頭で主導権を握る合図。自分から使えば「効率重視」の姿勢を示せるが、相手の丁寧な前置きを遮る形だと高圧的に響く。柔らかくしたいなら get down to business のほうが中立的。","We only have ten minutes, so let's cut to the chase."],"put our cards on the table":["表現","手の内を明かす、条件を率直に示す","「駆け引き抜きで話す」と宣言して相手の警戒を解く表現。ただし交渉巧者ほど本当にすべては見せずにこう言うため、言われた側も額面通りには受け取らないのが暗黙の了解。lay it all out より交渉の文脈色が強い。","Let me put our cards on the table: we can't go below this price."],"ballpark figure":["名詞","概算、おおよその数字","正式見積もりの前に相手の期待値を探るための言葉。「あくまで目安で拘束力はない」という保険が言外に含まれ、初期段階で数字を口にするリスクを下げられる。rough estimate とほぼ同義だがより口語的。","Can you give me a ballpark figure for the annual cost?"],"non-starter":["名詞","検討の余地すらない案、論外な提案","提案を審議の土俵に載せる前に切り捨てる強い拒絶。unacceptable より事務的に響く分、感情的対立を避けつつ「この線での議論は無駄」と明確に伝えられる。相手の要求の一部だけをこう呼び、残りの論点に議論を集中させる使い方が定石。","Any deal without an exit clause is a non-starter for us."],"drive a hard bargain":["表現","手強い交渉をする、厳しい条件を突きつける","相手に向かって you drive a hard bargain と言うと、譲歩の直前に「あなたの勝ちですよ」と相手の顔を立てる褒め言葉として機能する。実際には自分の譲歩を小さく見せる演出として使われることが多い。","She drives a hard bargain, but her clients always sign."],"common ground":["名詞","共通の土台、合意できる部分","対立が深まった場面で「まず一致点から確認しましょう」と流れを変える定番語。find common ground の形で使い、対決モードから協調モードへの転換を宣言する合図になる。compromise と違い譲歩のニュアンスを含まないため、切り出しても弱みを見せない。","Let's identify common ground before we discuss the disputed points."],"Correct me if I'm wrong":["表現","間違っていたらご指摘ください（が、おそらく正しい）","相手の矛盾や不都合な事実を突く直前に置く外交的クッション。文字通りの謙遜ではなく「これから痛いところを指摘します」という予告として響くため、続く内容にはほぼ確信が必要。より刺の少ない導入なら As I understand it... が使える。","Correct me if I'm wrong, but didn't you agree to these terms last week?"],"read the room":["表現","場の空気を読む、その場の反応を見極める","発言前に参加者の温度感を測る技術、また「彼は空気が読めていない」という批判にも使う。交渉では相手の沈黙・視線・姿勢から本音を推し量る行為そのものを指す。日本語の「空気を読む」とほぼ同じ発想で、gauge the mood より口語的。","He read the room and decided not to raise the budget issue."],"sticking point":["名詞","交渉の障害となる争点、難所","「他は概ね合意できるが、ここだけが残っている」という文脈で使い、対立点を一つに絞り込んで見せる効果がある。deal-breaker ほど致命的ではなく、「解決可能な障害」という前向きな含みが残るのがポイント。","Payment terms remain the main sticking point in the talks."],"deal-breaker":["名詞","取引を破談にさせる決定的な条件","「これを飲めなければ交渉自体が終わる」という最後通告に近い重い言葉。sticking point が「難所」なのに対しこちらは「致命傷」。乱発すると本当に破談になるか、はったりと見抜かれるため、真に譲れない一線にだけ使う。","For us, exclusivity without guarantees is a deal-breaker."],"leverage":["名詞","交渉上の優位性、てこの力","代替候補（BATNA）や相手の弱みなど、譲歩を引き出す力の総称。bargaining power とほぼ同義だが、leverage のほうが「今この瞬間に切れる武器」という含みが強い。動詞として「活用する」の意味でも頻出。","Their tight deadline gave us significant leverage in the negotiation."],"bottom line":["名詞","譲れない最低ライン、最終損益","交渉では「これ以下は絶対に受けられない数字」、財務では「最終利益」を指す。The bottom line is... と切り出すと「結論を言う」の意味になり、議論を打ち切って核心を突きつける強い合図になる。","My bottom line is five percent — I can't go any lower."],"play hardball":["表現","強硬路線で臨む、容赦ない駆け引きをする","脅し・期限設定・最後通告など、力で押す交渉スタイルを指す。相手について使えば非難、自陣について使えば「甘く見るな」という警告になる。対義の発想は take a collaborative approach（協調路線）。","When the client kept delaying payment, we decided to play hardball."],"take it or leave it":["表現","受けるか断るか、これが最終条件だ","交渉の余地ゼロを宣言する最後通告。実際に口にすると相手の面子を潰し関係を壊しかねないため、同じ内容は this is as far as we can go のほうが外交的に伝わる。言われた側は「本当に最終か」を見極める必要がある。","The landlord said the rent was take it or leave it."],"buy time":["表現","時間を稼ぐ","即答を避けて選択肢を保つ交渉術。「本社に持ち帰ります」「休憩をください」は典型的な時間稼ぎの台詞で、ネイティブ交渉者はそれを承知の上で聞いている。露骨だと不誠実に映るため、正当な理由とセットで使うのが作法。","We requested a technical review to buy time before responding."],"call your bluff":["表現","はったりを見破って試す、脅しが本気か確かめる","ポーカー由来で、相手の脅し（他社に乗り換える等）が本物か行動で検証すること。実行には破談の覚悟が必要で、交渉で最もリスクの高い一手。あえて言葉で予告すると強烈な挑発になる。","They threatened to walk out, so we called their bluff."],"save face":["表現","面子を保つ、体面を守る","相手が譲歩しても「屈服」に見えないよう逃げ道を用意すること。「新しい情報が出たので」といった譲歩の口実を相手に与えるのは上級交渉術で、合意後の関係維持に直結する。アジア特有の概念と思われがちだが、英語圏の交渉論でも中核概念。","We reworded the announcement to help them save face."],"off the table":["表現","交渉の対象外である、撤回された","一度出た選択肢を「もう議論しない」と封じる宣言。on the table（検討中）との対で覚える。自分の過去の譲歩案を off the table にすると圧力になるが、後で安易に復活させると信頼を失うため、宣言のタイミングは慎重に。","After the leak, the merger offer was taken off the table."],"impasse":["名詞","行き詰まり、膠着状態","双方が譲らず交渉が止まった状態を指すフォーマル語。reach an impasse / break the impasse の形で頻出。deadlock とほぼ同義だが、impasse のほうが書き言葉や外交的文脈で好まれ、宣言することで「打開策を出す責任」を双方に意識させる効果がある。","After six hours, the talks reached an impasse."],"walk away from the table":["表現","交渉の席を立つ、破談覚悟で退席する","最強の交渉カードだが、切れるのは代替案（BATNA）を持つ側だけ。実際に立つ前に「このままでは席を立たざるを得ない」と示唆する段階を挟むのが定石で、予告なしに立つと決裂がほぼ確定する。","Be prepared to walk away from the table if they won't move on price."],"contingent on":["表現","〜を条件として、〜が満たされた場合に限り","合意に条件を付けるフォーマルな契約語彙。subject to とほぼ同義だが、contingent on のほうが「条件が満たされなければ無効」という因果関係を強調する。口頭合意に必ず添えて退路を確保するのが実務の知恵。","The offer is contingent on a satisfactory audit."],"in good faith":["表現","誠実に、信義に基づいて","「騙す意図なく誠実に交渉している」ことを示す法律・交渉用語。negotiate in good faith は契約書にも登場する概念で、逆に bad faith（不誠実）だという非難は交渉における重大な告発になる。自らの誠実さを宣言しつつ、相手にも同じ基準を暗に要求する言葉。","We entered these talks in good faith and expect the same from you."],"concession":["名詞","譲歩","交渉における譲歩の最も標準的なフォーマル語で、make a concession の形で使う。プロの交渉では譲歩は必ず「交換」であるべきとされ、in return for とセットで使うと一方的に譲らない姿勢を示せる。compromise が相互妥協を指すのに対し、concession は片側の譲歩を指す。","Each side made concessions to reach the agreement."],"horse-trading":["名詞","泥臭い条件の交換、貸し借りの駆け引き","政治の世界由来で、複数の論点を互いに交換し合う実利的な取引を指す。ややシニカルな響きがあるため公式の場では give-and-take が無難だが、当事者同士が使うと「お互いプロ同士」という共犯的なユーモアになる。","The final budget was the product of intense horse-trading."],"back down":["句動詞","（主張や要求を）引っ込める、折れる","圧力に屈して要求を取り下げること。相手に面と向かって使うと「負けを認めろ」と響くため、直接には show some flexibility などへ言い換えるのが外交的。地の文や第三者の評では頻出する。","Neither side was willing to back down."],"sweeten the deal":["表現","取引条件に上乗せする、魅力を加える","値下げではなく付加価値（保証延長、無償サポート、追加サービス等）で相手の決断を後押しする表現。「本体価格は守る」という言外のメッセージを含み、価格を崩さずに合意へ導く常套手段。","They threw in free training to sweeten the deal."],"meet you halfway":["表現","歩み寄る、中間点で妥協する","「自分も譲るから、そちらも譲ってほしい」と相互譲歩を促す定番表現。halfway と言いつつ実際の中間である必要はなく、譲歩の姿勢を演出する言葉として機能する。compromise より柔らかく、負けた印象を与えないのが利点。","If you extend the deadline, we'll meet you halfway on the fee."],"split the difference":["表現","差額を折半する、間を取る","二つの数字のちょうど中間で手を打つ提案。決着は早いが、交渉理論では「安易な折半は先に高く吹っかけた側が得をする」とされ、プロは根拠のない折半を警戒する。膠着を破る便利なフレーズだが、使う前に基準点の妥当性を確認したい。","We were two thousand dollars apart, so we split the difference."],"in principle":["表現","原則として、大筋では（細部は未確定）","agree in principle は「方向性には合意したが法的拘束力はない」という留保付き合意の定型句。言質を与えずに前進を演出できる便利な表現だが、相手が使ったときは「まだ何も確定していない」と読むべきサイン。","We agreed in principle, pending legal review."],"hammer out":["句動詞","（難交渉の末に）合意をまとめ上げる","金属を叩いて鍛えるイメージで、長時間の詰めの交渉を経て契約や協定を完成させること。hammer out the details が定番の連語。agree on と違い「簡単ではなかった」という労苦のニュアンスが乗る。","The two sides hammered out a compromise overnight."],"seal the deal":["表現","取引を確定させる、契約を締結する","最後のひと押しで合意を確実にすること。close the deal とほぼ同義だが、seal には「握手や署名で封をする」儀式的な瞬間を想起させる響きがある。営業文脈ではクロージング全般にも使う。","A final discount helped seal the deal."]}},{"id":"bc1-boardroom","level":"C1","title":"Winning the Room","titleJa":"役員会を制する者","blurb":"懐疑的なCFOが待ち構える取締役会で、根回し・反論処理・データ説得を駆使して新規事業の承認に挑む女性ディレクターの攻防劇。","chapters":[{"title":"Laying the Groundwork","text":"Forty-eight hours before the board meeting, Maya Ishida stood at the window of a borrowed conference room, watching rain move across the industrial park, and rehearsed the sentence her entire proposal depended on: Kestrel Medical should stop selling machines and start selling outcomes.\n\nBehind her, Priya Nair, her senior analyst, clicked through the deck a final time. “Ninety-two slides in the appendix. Every objection has an answer. It's bulletproof.”\n\n“The deck was never the problem,” Maya said. “Boards don't approve slides; they approve decisions they have already half-made before the meeting starts. Real [[buy-in]] isn't won in the boardroom — it's won in hallways, one conversation at a time. We have two days to [[lay the groundwork]].”\n\nHer first conversation was with Diane Reyes, the Chief Operating Officer, over coffee. “Operationally, I like it,” Diane said. “Subscription customers call the service desk instead of ignoring maintenance for five years. My field teams would finally see failures before they happen. But you didn't buy me a flat white for operations advice. You came to [[sound out]] whether I'll back you in the room.”\n\n“Am I that obvious?”\n\n“You're doing exactly what I would do, which is why I'll answer honestly. I'm with you — with conditions we can discuss. But expect [[pushback]] on the capital line even from friendly directors, and expect a war from Gordon. He will come after three things: balance-sheet impact, revenue recognition, and the untested economics. He has guarded this company's margins for eleven years, and you are proposing to melt them down and recast them.”\n\n“Then I'd rather he raise all three on Friday, where I can answer with data.”\n\nDiane set her cup down. “That instinct is exactly wrong. You want him to raise them on Wednesday, privately, where nobody has to defend a position in public. You need to [[get ahead of]] this. Book time with him tomorrow. Gordon has never once changed his mind in a boardroom — but he has occasionally changed it in his office.”\n\nGordon Pryce's office was austere to the point of eloquence: a desk, two chairs, a framed photograph facing away from visitors. He listened to Maya for fifteen minutes without taking a note.\n\n“I'm not here to pre-sell you,” she said. “I wanted to [[run this by]] you while it can still be improved.”\n\n“Improved,” Gordon repeated, as though tasting the word. “Very well. Let me [[play devil's advocate]]. You are asking a hardware company with forty-percent gross margins to become a services company earning — what, at maturity? Twenty-eight? You will spend three years explaining shrinking revenue to shareholders who bought a different story.”\n\nFor forty minutes he probed: churn assumptions, financing costs, sales incentives. Maya answered steadily, conceding small points, defending the core. Then came a question about how she had modeled service-attach rates in year three — so specific it could only have come from someone who had studied the problem in depth. Without meaning to, Gordon had [[tipped his hand]]: he was not merely preparing objections. He was preparing something of his own.\n\nAt the door, he offered neither encouragement nor dismissal. “We are not [[on the same page]], Ms. Ishida,” he said. “But I will concede that we appear, at least, to be reading the same book.”\n\nShe had expected an [[uphill battle]]; walking to the parking garage, she allowed herself to believe the slope might be manageable.\n\nThen Priya called. “I just heard from a friend in financial planning. Gordon's team has spent two weeks building a counter-model — a full P&L on their own assumptions. And Maya — the board secretary just added him to Friday's agenda. Thirty minutes. Directly after you.”"},{"title":"Under Fire","text":"The boardroom at Kestrel Medical had one glass wall and eight directors, and Maya Ishida had thirty minutes in front of them — knowing Gordon Pryce owned the thirty after hers.\n\n“Before I show you a single number, let me name [[the elephant in the room]],” she began. “Kestrel Care will [[cannibalize]] our equipment sales. That is not a side effect of this plan; it is the plan. Hospital budgets are shifting from capital purchases to operating leases, with or without us. The only choice we control is whether we cannibalize ourselves deliberately and profitably — or wait for a competitor to do it to us, on their timetable and at their price.”\n\nShe walked them through the model: recurring revenue building quarterly, churn assumptions, unit economics per hospital bed. “On these assumptions, the program will [[break even]] in month twenty-two and reach thirty-one million in annual recurring revenue by year four.”\n\nGordon did not wait for questions. At his nod, an assistant distributed bound folders. “My team built its own model,” he said. “On our assumptions, break-even slides from month twenty-two to month forty. That is not a business; it is a hobby with a burn rate. So tell the board: are your attach rates modeled, or aspirational?”\n\nMaya breathed once. Twelve hallway conversations had prepared her for exactly this.\n\n“[[I take your point]], Gordon — on your assumptions, I would vote against this proposal myself. So the real question before the board is whose assumptions describe reality. Your model extrapolates flat service-attach from our legacy install base. Mine is built from twelve structured customer interviews, two competitors' disclosed results, and third-party procurement data. We did that [[due diligence]] because we knew this room would demand it. Respectfully, a straight-line extrapolation from a business we are deliberately leaving behind is a [[back-of-the-envelope]] method wearing a very good suit.”\n\nSomewhere down the table, a director suppressed a smile. Gordon did not. “Your industrial-equipment analogy doesn't [[hold water]]. Hospital procurement is committee-driven, grant-dependent, and glacial. Nothing about factory subscriptions transfers.”\n\n“Then let's [[drill down]] into that — the best question I've been asked all month.” She pulled up a reserve slide: three mid-sized hospital systems already shifting imaging spend from capital to operating budgets. “The pattern is not imported from factories. It is already happening in our own market — without us.”\n\nTom Feld, the longest-serving director, raised a pen. “Couldn't we [[hedge our bets]]? Keep selling machines and offer subscriptions quietly on the side?”\n\n“Half-commitments produce whole failures,” Maya said. “A subscription nobody is paid to sell will not sell. But there is a middle path between betting the company and doing nothing, and I'll come to it.”\n\n“Come to it now,” Gordon said. “And when you are wrong — quantify the [[downside risk]].”\n\n“Capped and known. The fleet is leased, redeployable through our refurbished channel. Contracts carry exit clauses at months twelve and twenty-four. In the worst case, we write off six million and a year of my credibility. The downside of standing still has no such cap.”\n\nThe room was shifting — not won, but genuinely undecided. Alan Whitfield, the chief executive, had spent the hour watching faces rather than slides.\n\nGordon closed his folder with the finality of a verdict. “I've heard enough to know what I think. Chairman, I move we defer any decision to the January meeting, pending an independent review of both models.”\n\nDeferral, Maya knew, was where bold proposals went to die politely.\n\nAlan spoke for the first time. “A motion to defer is before us.” He turned to Maya. “Unless Ms. Ishida can tell me — in the next five minutes — why waiting three months costs more than deciding today.”"},{"title":"The Casting Vote","text":"Five minutes. Maya set her remaining slides aside; the deck had done its work, and what the room needed now was not more evidence but a smaller yes.\n\n“I won't argue against prudence,” she said. “I'll argue against the version of it that costs the most. Deferral feels free. It is not. Every quarter we wait, three hundred installed machines come off warranty, and their owners decide the next ten years of their imaging budgets with no Kestrel subscription on the menu.”\n\nShe let that settle, then made her move. “So I am withdrawing my request for full funding.” Around the table, surprise; Gordon's eyebrow rose a millimeter. “In its place, I propose a [[proof of concept]]: six hospitals, two regions, four million dollars, nine months. Every assumption Gordon challenged today becomes a measured variable with an agreed target. I am asking this board to [[sign off on]] a test, not a transformation.\n\n“And I am [[under no illusions]] about the difficulty. If the pilot misses its gates, we will know for a fraction of the cost — and there is a [[contingency plan]] for that outcome: the leased units flow back into our refurbished channel, recovering roughly seventy cents on the dollar.”\n\nGordon countered without heat. “Six hospitals won't [[move the needle]] either way. You will spend four million learning nothing statistically defensible.”\n\n“We are not buying revenue, Gordon. We are buying decision-quality data. The six sites are chosen so that if the model works there, we know why — and if it fails, no larger version deserves funding.”\n\nDiane Reyes leaned forward. “I'll [[go out on a limb]], Chairman. Operations will co-own the pilot targets. If the numbers miss, that is my miss too. I don't lend my name to hobbies.”\n\nGordon's voice went quiet, which those who knew him understood to be escalation. “You have never run a P&L, Ms. Ishida. There is no [[track record]] here — only a well-rehearsed story.”\n\nThe room went very still. “That's true,” Maya said. “And when this board made you CFO at thirty-nine, there was no record then, either. Someone bet on judgment before the evidence existed. I am asking for a smaller bet than the one that made your career.”\n\nThe silence had texture. Alan Whitfield's mouth twitched — something between a wince and a smile — and he closed his portfolio.\n\n“Here is what we are going to do. The pilot has my [[green light]] — [[with the caveat that]] Gordon writes the kill criteria himself. Hard tripwires, agreed before a dollar moves. If the pilot crosses them, it dies quietly and completely. Maya, you own the upside. Gordon, you own the brakes. I cannot think of two people who will watch each other more carefully.” The motion carried, with one abstention.\n\nIn the corridor afterward, Gordon fell into step beside her. “My gates will be strict. I intend to audit every number personally, monthly.” A pause. “For what it's worth — what you said about my appointment is the first honest thing anyone has said to me in that room in years. Do not mistake this for friendship. But you will get a fair hearing.”\n\nThat evening, Maya was ranking candidate hospitals when Priya called. “Check the newswire. Right now.”\n\nThe headline loaded slowly, as bad news somehow always does. Atlas Imaging — their largest competitor — had just announced a national device-subscription program. Full launch in ninety days. Atlas had [[raised the stakes]] beyond anything the board had voted on that morning; her nine-month pilot now sat in a ninety-day shadow.\n\n“Then we are no longer running a pilot,” Maya said quietly, watching the rain start again. “We are running a race.”"}],"g":{"buy-in":["名詞","賛同、納得ずくの支持","単なる承認（approval）ではなく、関係者が「自分ごと」として支持している状態を指す。get buy-in from stakeholders は変革プロジェクトの成否を分ける定番概念で、上からの命令では得られない自発的支持というニュアンスが核心。","Without buy-in from the sales team, the new system will fail."],"lay the groundwork":["表現","下準備をする、布石を打つ","本番の会議や提案の前に、関係者への説明・資料の仕込み・支持固めを済ませておくこと。日本語の「根回し」に最も近い英語表現の一つで、prepare より戦略的・長期的な含みがある。","She spent a month laying the groundwork for the reorganization."],"sound out":["句動詞","（意向を）打診する、探りを入れる","正式に提案する前に相手の反応を非公式に確かめること。断られても公式記録に残らないのが利点で、根回しの中核動詞。直接尋ねるのと違い「まだ提案はしていない」という退路を残せる。","I'll sound out the director before submitting the proposal."],"pushback":["名詞","反発、抵抗","提案に対する組織内の抵抗を指すビジネス口語。opposition より軽く、resistance より日常的。expect pushback（反発を見込む）の形で使えば、反対を織り込み済みであることを示して冷静さを演出できる。","We got significant pushback on the return-to-office policy."],"get ahead of":["句動詞","先手を打つ、問題が表面化する前に対処する","批判や悪材料が公になる前に自分から対応・開示すること。get ahead of the story は広報の鉄則。会議では想定される反論を事前に個別に潰しておく戦術を指し、後手に回る（be caught off guard）ことの対極にある。","We need to get ahead of the rumors before the all-hands meeting."],"run this by":["表現","〜に一度見てもらう、事前に意見を聞く","決定前に関係者へ内容を通しておく口語表現。run it by legal（法務に通す）のように使う。「あなたを尊重しています」という言外のメッセージがあり、事後報告による反発を防ぐ社内政治の基本動作。","Can I run this by you before I send it to the client?"],"play devil's advocate":["表現","あえて反対の立場から論じる","本心では賛成でも、議論の穴を探すために意図的に反論役を務めること。先にこう宣言することで、批判を個人攻撃と受け取られずに済む。ただし本気の反対をこの言葉で偽装する人もいるため、聞く側は見極めが必要。","Let me play devil's advocate: what if the market shrinks next year?"],"tipped his hand":["表現","手の内を明かした、意図をうっかり漏らした（tip one's hand の過去形）","ポーカー由来で、本人が意図せず戦略や本音を露呈すること。交渉や社内政治では相手が tip their hand する瞬間を待つのが定石。show one's cards が意図的な開示にも使えるのに対し、こちらは「うっかり」の含みが強い。","He tipped his hand by asking about the severance terms."],"on the same page":["表現","認識が一致して","関係者の理解や前提がそろっている状態。make sure we're on the same page は会議の冒頭や根回しの締めに使う定番で、「ずれているなら今言ってほしい」という確認の機能を持つ。aligned はよりフォーマルな同義語。","Let's have a quick call to make sure we're on the same page."],"uphill battle":["名詞","苦戦、分の悪い戦い","成功の見込みが低い困難な取り組みで、face an uphill battle の形で頻出。challenge より敗色のニュアンスが強いが、「それでも挑む」という文脈で使えば覚悟の表明として機能する。","Winning over the union will be an uphill battle."],"the elephant in the room":["表現","誰もが気づいているのに触れない問題","全員が意識しながら口にしない厄介な論点。address the elephant in the room と自分から切り出すと「逃げずに核心を扱う」姿勢を示せ、プレゼンの信頼度が一気に上がる。相手に指摘される前に自分から使うのが鉄則。","Let's address the elephant in the room: our biggest client is leaving."],"cannibalize":["動詞","（自社の既存事業の）売上を食う","新製品・新事業が自社の既存製品の売上を侵食すること。cannibalization は新規事業提案で最も突かれる論点で、「座して他社に食われるより自ら食うべきだ」という反論（If we don't cannibalize ourselves, someone else will）まで含めて定番の攻防になっている。","The budget line may cannibalize sales of our premium model."],"break even":["表現","損益分岐点に達する、収支が均衡する","累積損益がゼロになること。名詞形 break-even point は新規事業プレゼンで必ず問われる数字で、「いつ黒字化するのか」は CFO の定番の質問。到達時期を根拠付きで明言できるかどうかで提案の信頼度が決まる。","The new store should break even within eighteen months."],"I take your point":["表現","おっしゃることは分かります","反論の前に相手の主張を一部受け止めるクッション表現。次に but が続くことを誰もが予期しており、「受け止めた上で反論する」という礼儀と戦闘継続を両立できる。完全に同意するなら That's a fair point で止めるのが自然。","I take your point, but the timeline is still unrealistic."],"due diligence":["名詞","事前調査、然るべき精査","投資や買収前の詳細調査が原義だが、日常の会議では「やるべき確認作業」全般を指す。do one's due diligence と言えば「軽率な提案ではない」ことの証明になり、逆に相手への疑義は「この件、精査したのか」という形で突きつけられる。","We did our due diligence before signing the partnership."],"back-of-the-envelope":["形容詞","概算の、ざっくり計算の","封筒の裏に書ける程度の簡易計算を指す。自分の数字に付ければ「精緻ではない」と保険をかける謙遜になるが、他人の分析に付ければ「その程度の検討か」という痛烈な批判になる。rough calculation より皮肉が乗りやすい。","It's a back-of-the-envelope estimate, but the savings look significant."],"hold water":["表現","（論理が）成り立つ、筋が通る","doesn't hold water（水を保てない＝穴だらけ）と、ほぼ否定文で使って論理の破綻を指摘する。That's wrong より間接的だが、知的な場では十分に手厳しい反論。肯定形で言うなら stand up to scrutiny のほうが自然。","His explanation simply doesn't hold water."],"drill down":["句動詞","（データや詳細を）深掘りする","集計値から詳細データへ掘り下げて分析すること。役員会で drill down into the numbers と言えば「根拠を精査させろ」という疑義の表明として機能する。自分から誘えば「精査に耐える自信がある」という強気のシグナルになる。dig into はより口語的。","Let's drill down into the regional sales figures."],"hedge our bets":["表現","リスクを分散する、両にらみの構えを取る","一つの選択肢に全てを賭けず保険をかけること。金融の hedge が原義。戦略論では「集中すべき局面での両にらみは中途半端」という批判の対象にもなるため、文脈によって賢明にも臆病にも響く両義的な表現。","We'll pilot both platforms to hedge our bets."],"downside risk":["名詞","下振れリスク、失敗した場合の損失","うまくいかなかった場合に失う額の大きさを指す金融・経営語彙。upside（上振れ益）との対で語られ、CFO 的思考の中核。「下振れは上限付きで既知」（capped and known）と言えれば、保守的な聞き手への最強の説得材料になる。","The lease structure caps our downside risk at the initial investment."],"proof of concept":["名詞","概念実証、小規模での実現可能性の検証","本格投資の前に小さく成立性を証明する試みで、略して PoC。懐疑的な意思決定者への最強の妥協案であり、「全額ではなく検証費用だけ承認してほしい」という要求の枠組みとして機能する。pilot はより実運用に近い段階を指す。","We built a proof of concept before requesting full funding."],"sign off on":["句動詞","（正式に）承認する、決裁する","責任者が署名して承認する行為。approve とほぼ同義だが、sign off には「自分の名前で責任を引き受ける」重みがある。「誰が sign off するのか」という問いは、責任の所在を確認する実務上の重要フレーズ。","Legal needs to sign off on the contract before we send it."],"under no illusions":["表現","幻想は抱いていない、困難は重々承知している","I'm under no illusions about... の形で、難しさを十分理解していると先に宣言する表現。「楽観的すぎる」という批判を先回りで封じる効果があり、野心的な提案とセットで使うと現実感が出る。","I'm under no illusions about how hard this market is."],"contingency plan":["名詞","不測時対応計画、代替案","主計画が崩れた場合の備え。問われる前に自分から提示すると「楽観論者ではない」ことの証明になる。Plan B は口語的な同義語だが、contingency plan のほうが体系的な備えという響きがあり役員会向き。","We have a contingency plan in case the supplier fails."],"move the needle":["表現","目に見える変化を生む、数字を動かす","計器の針が振れるほどのインパクトを出すこと。won't move the needle は「誤差程度で意味がない」という却下の決まり文句で、提案側はこれに耐える規模感を示す必要がある。make a difference より定量的な響きを持つ。","A two percent discount won't move the needle on sales."],"go out on a limb":["表現","あえてリスクを取って踏み込む、責任を負って断言する","枝の先まで出る＝孤立や失敗のリスクを冒して主張・行動すること。I'll go out on a limb は「外れたら私の責任で」という前置きで、発言に重みを持たせる。stick one's neck out もほぼ同義。","I'll go out on a limb and predict we'll double revenue next year."],"track record":["名詞","実績、過去の成績","過去の実行実績の積み重ね。proven track record は人や企業への信頼の根拠として最も頻繁に引用される。実績のない新規領域では「track record がない」ことが最大の攻撃材料になるため、類似実績への読み替えや判断力への信頼で防御するのが定石。","She has a strong track record of turning around failing divisions."],"green light":["名詞","正式な承認、ゴーサイン","プロジェクト開始の承認。get / give the green light の形で使い、approval よりも「もう走ってよい」という行動許可のニュアンスが強い。動詞 greenlight（承認する）としても使える。","The board gave the green light to the expansion plan."],"with the caveat that":["表現","ただし〜という条件・留保付きで","承認や同意に注意条件を添えるフォーマル表現。caveat は「警告・留保」の意。賛成しつつ自分の責任範囲を限定できるため、エグゼクティブが条件付き承認を出すときの定型。on condition that より柔らかく、契約的な硬さも薄い。","I'll approve the budget, with the caveat that we review it quarterly."],"raised the stakes":["表現","賭け金を引き上げた、事態の重大さを増した（raise the stakes の過去形）","ポーカー由来で、成功時の報酬と失敗時の損失を同時に大きくすること。競合の動きや自らの宣言によって「もう後には引けない」状況になることを表す。up the ante もほぼ同義。","The competitor's price cut raised the stakes for everyone."]}}];
+
+const LEVEL_ORDER = { A2: 0, B1: 1, B2: 2, C1: 3 };
+const WORKS = BASE_WORKS.concat(EXTRA_WORKS).sort((a, b) =>
+  (LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]) || (a.chapters.length - b.chapters.length));
+
+const LEVELS = ["ALL", "A2", "B1", "B2", "C1"];
+const LEVEL_LABELS = { ALL: "すべて", A2: "A2 初級", B1: "B1 中級", B2: "B2 中上級", C1: "C1 上級" };
+const COVER_GRAD = {
+  A2: ["#255242", "#3A7A62"],
+  B1: ["#1F3A57", "#33608F"],
+  B2: ["#5F470F", "#96702A"],
+  C1: ["#3A2B4E", "#6A4E8C"]
+};
+
+/* ============================================================
+   Storage / state
+   ============================================================ */
+const LS = {
+  get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let savedWords = LS.get("shioribiz.words", []);
+let doneBooks = LS.get("shioribiz.done", []);
+let positions = LS.get("shioribiz.pos", {});
+let prefs = Object.assign({ theme: null, size: 18, flash: false, mode: "page" }, LS.get("shioribiz.prefs", {}));
+let currentLevel = "ALL";
+let currentBook = null;
+let currentEntry = null;
+
+const R = { book: null, ch: 0, page: 0, pages: 1, stepW: 0 };
+
+function isSaved(phrase, bookId) { return savedWords.some(w => w.phrase === phrase && w.storyId === bookId); }
+function stripMarkers(t) { return t.replace(/\[\[|\]\]/g, ""); }
+function chWords(chap) { return stripMarkers(chap.text).split(/\s+/).filter(Boolean).length; }
+function bookWords(b) { return b.chapters.reduce((n, c) => n + chWords(c), 0); }
+function bookMinutes(b) { return Math.max(1, Math.round(bookWords(b) / 130)); }
+function bookProgress(b) {
+  if (doneBooks.includes(b.id)) return 1;
+  const p = positions[b.id];
+  return p && typeof p.pct === "number" ? Math.min(0.99, p.pct) : 0;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* ============================================================
+   Prefs
+   ============================================================ */
+function applyPrefs() {
+  const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", prefs.theme || (sysDark ? "dark" : "light"));
+  document.documentElement.style.setProperty("--reader-size", prefs.size + "px");
+}
+function savePrefs() { LS.set("shioribiz.prefs", prefs); }
+function toggleTheme() {
+  prefs.theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  savePrefs(); applyPrefs();
+}
+document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+
+/* ============================================================
+   Views
+   ============================================================ */
+const views = {
+  shelf: document.getElementById("view-shelf"),
+  detail: document.getElementById("view-detail"),
+  wordbook: document.getElementById("view-wordbook")
+};
+const readerEl = document.getElementById("view-reader");
+
+function show(view) {
+  Object.entries(views).forEach(([k, el]) => el.classList.toggle("hidden", k !== view));
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === (view === "detail" ? "shelf" : view));
+  });
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".tab-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    if (b.dataset.tab === "wordbook") renderWordbook();
+    else renderShelf();
+    show(b.dataset.tab);
+  });
+});
+document.getElementById("detailBack").addEventListener("click", () => { renderShelf(); show("shelf"); });
+
+/* ============================================================
+   Covers
+   ============================================================ */
+function coverHTML(book, idx) {
+  const [c1, c2] = COVER_GRAD[book.level];
+  const angle = 140 + (idx % 3) * 25;
+  const kind = book.chapters.length > 1 ? "EPISODE" : "SHORT";
+  return '<div class="cover" style="background:linear-gradient(' + angle + 'deg,' + c1 + ',' + c2 + ')">' +
+    '<div class="cover-inner">' +
+      '<div class="cover-kicker">Shiori Business<br>' + book.level + ' · ' + kind + '</div>' +
+      '<div class="cover-title">' + esc(book.title) + '</div>' +
+      '<div class="cover-rule"></div>' +
+      '<div class="cover-ja">' + esc(book.titleJa) + '</div>' +
+      '<div class="cover-foot">' + bookWords(book) + ' WORDS</div>' +
+    '</div></div>';
+}
+
+/* ============================================================
+   Shelf
+   ============================================================ */
+function renderChips() {
+  const wrap = document.getElementById("levelChips");
+  wrap.innerHTML = "";
+  LEVELS.forEach(lv => {
+    const b = document.createElement("button");
+    b.className = "chip" + (currentLevel === lv ? " active" : "");
+    b.textContent = LEVEL_LABELS[lv];
+    b.addEventListener("click", () => { currentLevel = lv; renderShelf(); });
+    wrap.appendChild(b);
+  });
+}
+function renderShelf() {
+  renderChips();
+  const grid = document.getElementById("shelfGrid");
+  grid.innerHTML = "";
+  WORKS.filter(b => currentLevel === "ALL" || b.level === currentLevel).forEach((b, i) => {
+    const done = doneBooks.includes(b.id);
+    const prog = bookProgress(b);
+    const statusText = done ? "✓ 読了" : prog > 0 ? Math.round(prog * 100) + "%" : bookMinutes(b) + "分";
+    const slot = document.createElement("button");
+    slot.className = "book-slot";
+    slot.innerHTML = coverHTML(b, i) +
+      '<span class="slot-caption">' +
+        '<span class="slot-bar"><div style="width:' + Math.round(prog * 100) + '%"></div></span>' +
+        '<span class="slot-status"><span class="lvl ' + b.level + '">' + b.level + '</span><span>' + statusText + '</span></span>' +
+      '</span>';
+    slot.addEventListener("click", () => openDetail(b));
+    grid.appendChild(slot);
+  });
+}
+
+/* ============================================================
+   Detail
+   ============================================================ */
+function openDetail(book) {
+  currentBook = book;
+  document.getElementById("detailCover").innerHTML = coverHTML(book, WORKS.indexOf(book));
+  const glossN = Object.keys(book.g).length;
+  const kind = book.chapters.length > 1 ? "エピソード・全" + book.chapters.length + "シーン" : "ショート";
+  document.getElementById("detailInfo").innerHTML =
+    '<span class="badge ' + book.level + '">' + book.level + " " + LEVEL_LABELS[book.level].split(" ")[1] + '</span>' +
+    '<h2>' + esc(book.title) + '</h2>' +
+    '<div class="ja-title">' + esc(book.titleJa) + '</div>' +
+    '<div class="dims">' + kind + '<br>約' + bookWords(book) + '語・約' + bookMinutes(book) + '分<br>注釈 ' + glossN + '表現</div>';
+  document.getElementById("detailBlurb").textContent = book.blurb;
+
+  const pos = positions[book.id];
+  const readBtn = document.getElementById("readBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  if (pos && (pos.ch > 0 || pos.ratio > 0.02) && !doneBooks.includes(book.id)) {
+    readBtn.textContent = "続きから読む（" + (book.chapters.length > 1 ? "Scene " + (pos.ch + 1) + "・" : "") + Math.round((pos.pct || 0) * 100) + "%）";
+    restartBtn.classList.remove("hidden");
+  } else if (doneBooks.includes(book.id)) {
+    readBtn.textContent = "もう一度読む";
+    restartBtn.classList.add("hidden");
+  } else {
+    readBtn.textContent = "読み始める";
+    restartBtn.classList.add("hidden");
+  }
+  updateDoneLink();
+
+  const toc = document.getElementById("tocList");
+  toc.innerHTML = "";
+  book.chapters.forEach((c, i) => {
+    const row = document.createElement("button");
+    row.className = "toc-row";
+    row.innerHTML = '<span class="n">' + (book.chapters.length > 1 ? i + 1 : "—") + '</span>' +
+      '<span class="t">' + esc(c.title || book.title) + '</span>' +
+      '<span class="w">' + chWords(c) + '語</span>';
+    row.addEventListener("click", () => openReader(book, i, 0));
+    toc.appendChild(row);
+  });
+  show("detail");
+}
+function updateDoneLink() {
+  const el = document.getElementById("doneLink");
+  el.textContent = doneBooks.includes(currentBook.id) ? "読了を取り消す" : "読了にする";
+}
+document.getElementById("doneLink").addEventListener("click", () => {
+  const id = currentBook.id;
+  doneBooks = doneBooks.includes(id) ? doneBooks.filter(x => x !== id) : doneBooks.concat(id);
+  LS.set("shioribiz.done", doneBooks);
+  updateDoneLink();
+});
+document.getElementById("readBtn").addEventListener("click", () => {
+  const pos = positions[currentBook.id];
+  if (pos && !doneBooks.includes(currentBook.id)) openReader(currentBook, pos.ch || 0, pos.ratio || 0);
+  else openReader(currentBook, 0, 0);
+});
+document.getElementById("restartBtn").addEventListener("click", () => openReader(currentBook, 0, 0));
+
+/* ============================================================
+   Reader engine — CSS-column pagination
+   ============================================================ */
+const rStage = document.getElementById("rStage");
+const rScroller = document.getElementById("rScroller");
+const rPages = document.getElementById("rPages");
+const GAP = 48;
+
+function openReader(book, ch, ratio) {
+  R.book = book;
+  readerEl.classList.remove("hidden");
+  readerEl.classList.toggle("scrollmode", prefs.mode === "scroll");
+  document.getElementById("rTitle").textContent = book.title;
+  renderChapter(ch, ratio);
+}
+function closeReader() {
+  savePosition();
+  readerEl.classList.add("hidden");
+  if (currentBook) openDetail(currentBook);
+}
+document.getElementById("rBack").addEventListener("click", closeReader);
+
+function chapterHTML(book, ch) {
+  const c = book.chapters[ch];
+  let html = "";
+  if (book.chapters.length > 1) {
+    html += '<div class="ch-head"><div class="ch-num">Scene ' + (ch + 1) + '</div>' +
+      '<div class="ch-title">' + esc(c.title || "") + '</div><hr class="ch-rule"></div>';
+  } else {
+    html += '<div class="ch-head"><div class="ch-num">' + book.level + ' · Business Short</div>' +
+      '<div class="ch-title">' + esc(book.title) + '</div>' +
+      '<div class="ch-ja">' + esc(book.titleJa) + '</div><hr class="ch-rule"></div>';
+  }
+  const paras = c.text.split(/\n\n+/);
+  paras.forEach((par, i) => {
+    let inner = "";
+    par.split(/(\[\[[^\]]+\]\])/).forEach(part => {
+      const m = part.match(/^\[\[([^\]]+)\]\]$/);
+      if (m && R.book.g[m[1]]) {
+        inner += '<button class="gloss' + (isSaved(m[1], book.id) ? " saved" : "") + '" data-phrase="' + esc(m[1]) + '">' + esc(m[1]) + '</button>';
+      } else {
+        inner += esc(stripMarkers(part));
+      }
+    });
+    html += '<p class="' + (i === 0 ? "dropcap" : "") + '">' + inner + '</p>';
+  });
+  if (ch === book.chapters.length - 1) html += '<div class="fin">❦</div>';
+  return html;
+}
+
+function renderChapter(ch, ratio) {
+  R.ch = ch;
+  rPages.innerHTML = chapterHTML(R.book, ch);
+  rPages.classList.remove("animate");
+  if (prefs.mode === "page") {
+    paginate();
+    R.page = Math.min(R.pages - 1, Math.round((ratio || 0) * Math.max(0, R.pages - 1)));
+    applyPage(false);
+  } else {
+    rScroller.scrollTop = ratio ? ratio * Math.max(0, rPages.scrollHeight - rScroller.clientHeight) : 0;
+    updateChrome();
+  }
+}
+function paginate() {
+  const w = rScroller.clientWidth;
+  rPages.style.height = rScroller.clientHeight + "px";
+  rPages.style.columnWidth = w + "px";
+  rPages.style.webkitColumnWidth = w + "px";
+  rPages.style.columnGap = GAP + "px";
+  R.stepW = w + GAP;
+  R.pages = Math.max(1, Math.round((rPages.scrollWidth + GAP) / R.stepW));
+}
+function applyPage(animate) {
+  if (animate) rPages.classList.add("animate"); else rPages.classList.remove("animate");
+  rPages.style.transform = "translateX(" + (-R.page * R.stepW) + "px)";
+  updateChrome();
+  savePosition();
+  if (R.ch === R.book.chapters.length - 1 && R.page === R.pages - 1 && !doneBooks.includes(R.book.id)) {
+    doneBooks = doneBooks.concat(R.book.id);
+    LS.set("shioribiz.done", doneBooks);
+  }
+}
+function chapterRatio() {
+  if (prefs.mode === "page") return R.pages > 1 ? R.page / (R.pages - 1) : 1;
+  const maxScroll = Math.max(1, rPages.scrollHeight - rScroller.clientHeight);
+  return Math.min(1, rScroller.scrollTop / maxScroll);
+}
+function overallPct() {
+  const b = R.book;
+  const words = b.chapters.map(chWords);
+  const total = words.reduce((a, x) => a + x, 0);
+  const before = words.slice(0, R.ch).reduce((a, x) => a + x, 0);
+  return (before + chapterRatio() * words[R.ch]) / total;
+}
+function savePosition() {
+  if (!R.book) return;
+  positions[R.book.id] = { ch: R.ch, ratio: chapterRatio(), pct: overallPct() };
+  LS.set("shioribiz.pos", positions);
+}
+function updateChrome() {
+  const b = R.book;
+  const multi = b.chapters.length > 1;
+  document.getElementById("rChapter").textContent = multi ? "Scene " + (R.ch + 1) + " / " + b.chapters.length : "SHORT";
+  document.getElementById("rPageNum").textContent = prefs.mode === "page" ? (R.page + 1) + " / " + R.pages : "";
+  const pct = Math.round(overallPct() * 100);
+  document.getElementById("rPercent").textContent = pct + "%";
+  document.getElementById("rBar").style.width = pct + "%";
+}
+
+function nextPage() {
+  if (prefs.mode !== "page") return;
+  if (R.page < R.pages - 1) { R.page++; applyPage(true); }
+  else if (R.ch < R.book.chapters.length - 1) renderChapter(R.ch + 1, 0);
+}
+function prevPage() {
+  if (prefs.mode !== "page") return;
+  if (R.page > 0) { R.page--; applyPage(true); }
+  else if (R.ch > 0) renderChapter(R.ch - 1, 1);
+}
+
+/* tap zones + gloss delegation */
+rStage.addEventListener("click", e => {
+  const g = e.target.closest(".gloss");
+  if (g) { openGloss(g.dataset.phrase); return; }
+  if (prefs.mode !== "page") return;
+  const x = (e.clientX - rStage.getBoundingClientRect().left) / rStage.clientWidth;
+  if (x < 0.32) prevPage();
+  else if (x > 0.68) nextPage();
+  else openMenu();
+});
+/* swipe */
+let touchX = null, touchY = null;
+rStage.addEventListener("pointerdown", e => { touchX = e.clientX; touchY = e.clientY; });
+rStage.addEventListener("pointerup", e => {
+  if (touchX === null) return;
+  const dx = e.clientX - touchX, dy = e.clientY - touchY;
+  touchX = touchY = null;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) { dx < 0 ? nextPage() : prevPage(); }
+});
+document.addEventListener("keydown", e => {
+  if (readerEl.classList.contains("hidden")) return;
+  if (e.key === "ArrowRight") nextPage();
+  if (e.key === "ArrowLeft") prevPage();
+  if (e.key === "Escape") { closeGloss(); closeMenu(); }
+});
+/* scroll mode progress */
+rScroller.addEventListener("scroll", () => {
+  if (prefs.mode === "scroll" && R.book) { updateChrome(); savePosition(); }
+});
+/* repaginate on resize */
+let rsTimer = null;
+window.addEventListener("resize", () => {
+  if (readerEl.classList.contains("hidden") || prefs.mode !== "page") return;
+  clearTimeout(rsTimer);
+  rsTimer = setTimeout(() => {
+    const ratio = chapterRatio();
+    paginate();
+    R.page = Math.min(R.pages - 1, Math.round(ratio * Math.max(0, R.pages - 1)));
+    applyPage(false);
+  }, 150);
+});
+
+/* ============================================================
+   Sheets (shared backdrop)
+   ============================================================ */
+const backdrop = document.getElementById("backdrop");
+const glossSheet = document.getElementById("glossSheet");
+const menuSheet = document.getElementById("menuSheet");
+function anySheetOpen() { return glossSheet.classList.contains("open") || menuSheet.classList.contains("open"); }
+function syncBackdrop() { backdrop.classList.toggle("open", anySheetOpen()); }
+backdrop.addEventListener("click", () => { closeGloss(); closeMenu(); });
+
+/* --- gloss sheet --- */
+function openGloss(phrase) {
+  const e = R.book.g[phrase];
+  if (!e) return;
+  currentEntry = { phrase, pos: e[0], ja: e[1], nuance: e[2], ex: e[3], storyId: R.book.id, storyTitle: R.book.title };
+  document.getElementById("shWord").textContent = phrase;
+  document.getElementById("shPos").textContent = e[0];
+  document.getElementById("shJa").textContent = e[1];
+  document.getElementById("shNuance").textContent = e[2];
+  document.getElementById("shEx").textContent = e[3];
+  updateSaveBtn();
+  glossSheet.classList.add("open");
+  syncBackdrop();
+}
+function closeGloss() { glossSheet.classList.remove("open"); currentEntry = null; syncBackdrop(); }
+function updateSaveBtn() {
+  const btn = document.getElementById("shSave");
+  const saved = isSaved(currentEntry.phrase, currentEntry.storyId);
+  btn.textContent = saved ? "✓ フレーズ帳に追加済み" : "🔖 フレーズ帳に追加";
+  btn.classList.toggle("saved-state", saved);
+}
+document.getElementById("shSave").addEventListener("click", () => {
+  if (!currentEntry) return;
+  if (isSaved(currentEntry.phrase, currentEntry.storyId)) {
+    savedWords = savedWords.filter(w => !(w.phrase === currentEntry.phrase && w.storyId === currentEntry.storyId));
+  } else {
+    savedWords.push({ ...currentEntry });
+  }
+  LS.set("shioribiz.words", savedWords);
+  updateSaveBtn();
+  updateWbCount();
+  document.querySelectorAll(".gloss").forEach(el => {
+    el.classList.toggle("saved", isSaved(el.dataset.phrase, R.book.id));
+  });
+});
+document.getElementById("shClose").addEventListener("click", closeGloss);
+
+/* --- menu sheet --- */
+function openMenu() {
+  syncModeButtons();
+  const toc = document.getElementById("mTocList");
+  toc.innerHTML = "";
+  R.book.chapters.forEach((c, i) => {
+    const row = document.createElement("button");
+    row.className = "toc-row";
+    row.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + esc(c.title || R.book.title) + '</span>' +
+      (i === R.ch ? '<span class="w">📍 いま</span>' : '');
+    row.addEventListener("click", () => { closeMenu(); renderChapter(i, 0); });
+    toc.appendChild(row);
+  });
+  menuSheet.classList.add("open");
+  syncBackdrop();
+}
+function closeMenu() { menuSheet.classList.remove("open"); syncBackdrop(); }
+document.getElementById("rMenuBtn").addEventListener("click", openMenu);
+document.getElementById("mClose").addEventListener("click", closeMenu);
+document.getElementById("mTheme").addEventListener("click", toggleTheme);
+function changeFont(delta) {
+  prefs.size = Math.min(23, Math.max(15, prefs.size + delta));
+  savePrefs(); applyPrefs();
+  if (prefs.mode === "page") {
+    const ratio = chapterRatio();
+    paginate();
+    R.page = Math.min(R.pages - 1, Math.round(ratio * Math.max(0, R.pages - 1)));
+    applyPage(false);
+  }
+}
+document.getElementById("mFontPlus").addEventListener("click", () => changeFont(1));
+document.getElementById("mFontMinus").addEventListener("click", () => changeFont(-1));
+function syncModeButtons() {
+  document.getElementById("mModePage").classList.toggle("on", prefs.mode === "page");
+  document.getElementById("mModeScroll").classList.toggle("on", prefs.mode === "scroll");
+}
+function setMode(mode) {
+  if (prefs.mode === mode) return;
+  const ratio = chapterRatio();
+  prefs.mode = mode;
+  savePrefs();
+  readerEl.classList.toggle("scrollmode", mode === "scroll");
+  rPages.style.transform = "";
+  if (mode === "page") { renderChapter(R.ch, ratio); }
+  else {
+    rPages.style.height = "auto";
+    rPages.style.columnWidth = "auto";
+    renderChapter(R.ch, ratio);
+  }
+  syncModeButtons();
+}
+document.getElementById("mModePage").addEventListener("click", () => setMode("page"));
+document.getElementById("mModeScroll").addEventListener("click", () => setMode("scroll"));
+
+/* ============================================================
+   Wordbook (phrase book)
+   ============================================================ */
+function updateWbCount() {
+  document.getElementById("wbCount").textContent = savedWords.length ? "(" + savedWords.length + ")" : "";
+}
+document.getElementById("flashToggle").addEventListener("click", () => {
+  prefs.flash = !prefs.flash;
+  savePrefs();
+  renderWordbook();
+});
+function renderWordbook() {
+  const toggle = document.getElementById("flashToggle");
+  toggle.classList.toggle("active", prefs.flash);
+  toggle.textContent = prefs.flash ? "意味を表示する" : "意味を隠す";
+  const list = document.getElementById("wbList");
+  list.innerHTML = "";
+  if (!savedWords.length) {
+    list.innerHTML = '<div class="empty">まだフレーズがありません。<br>エピソードを読みながら、点線の語句をタップして<br>「🔖 フレーズ帳に追加」してみましょう。</div>';
+    return;
+  }
+  savedWords.slice().reverse().forEach(w => {
+    const item = document.createElement("div");
+    item.className = "wb-item";
+    const top = document.createElement("div");
+    top.className = "wb-item-top";
+    top.innerHTML = '<span class="wb-word">' + esc(w.phrase) + '</span>' +
+      '<span class="pos-chip">' + esc(w.pos) + '</span>' +
+      '<span class="wb-src">' + esc(w.storyTitle) + '</span>';
+    item.appendChild(top);
+    const meaning = document.createElement("div");
+    meaning.className = "wb-meaning";
+    meaning.innerHTML = '<span class="ja">' + esc(w.ja) + '</span><span class="nu">' + esc(w.nuance) + '</span>';
+    if (prefs.flash) {
+      meaning.classList.add("hidden");
+      const reveal = document.createElement("button");
+      reveal.className = "wb-hidden-note";
+      reveal.textContent = "タップして意味を表示";
+      reveal.addEventListener("click", () => { meaning.classList.remove("hidden"); reveal.remove(); });
+      item.appendChild(reveal);
+    }
+    item.appendChild(meaning);
+    const actions = document.createElement("div");
+    actions.className = "wb-actions";
+    const del = document.createElement("button");
+    del.className = "wb-mini";
+    del.textContent = "削除";
+    del.addEventListener("click", () => {
+      savedWords = savedWords.filter(x => !(x.phrase === w.phrase && x.storyId === w.storyId));
+      LS.set("shioribiz.words", savedWords);
+      updateWbCount();
+      renderWordbook();
+    });
+    actions.appendChild(del);
+    item.appendChild(actions);
+    list.appendChild(item);
+  });
+}
+
+/* ============================================================
+   Init
+   ============================================================ */
+applyPrefs();
+renderShelf();
+updateWbCount();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+</script>
+</html>
